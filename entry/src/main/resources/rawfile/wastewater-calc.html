@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>污水处理计算公式速算器 · 200 个公式</title>
+<style>
+:root{
+  --bg:#eef2f2; --panel:#ffffff; --ink:#152423; --ink2:#4b615f; --ink3:#7e918f;
+  --line:#dbe3e2; --line2:#eef2f1;
+  --teal:#0d7f76; --teal-d:#075e57; --teal-l:#e6f4f2;
+  --amber:#b4690e; --amber-l:#fdf3e3; --red:#b3261e;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+code{font-family:var(--mono)}
+.wrap{display:flex;min-height:100vh}
+
+/* ---------- sidebar ---------- */
+.side{width:266px;flex:0 0 266px;background:#0f2724;color:#cfe0dd;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.brand{padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.09)}
+.brand h1{margin:0;font-size:15px;font-weight:650;letter-spacing:.02em;color:#fff;line-height:1.4}
+.brand p{margin:6px 0 0;font-size:11.5px;color:#7fa39e;letter-spacing:.04em}
+.brand .big{font-family:var(--mono);font-size:26px;color:#5fd0c0;font-weight:600;letter-spacing:-.02em}
+.brand .big span{font-size:11px;color:#7fa39e;margin-left:4px;letter-spacing:.06em}
+.catwrap{overflow-y:auto;padding:12px 10px 24px;flex:1}
+.catwrap::-webkit-scrollbar{width:6px}
+.catwrap::-webkit-scrollbar-thumb{background:rgba(255,255,255,.13);border-radius:3px}
+.secttl{font-size:10.5px;letter-spacing:.14em;color:#6d8f8a;margin:6px 8px 8px;text-transform:uppercase}
+.catbtn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:8px 10px;margin-bottom:2px;
+  background:transparent;border:0;border-radius:7px;color:#b9cfcc;font-family:inherit;font-size:12.5px;text-align:left;cursor:pointer;transition:.14s}
+.catbtn:hover{background:rgba(255,255,255,.06);color:#fff}
+.catbtn.on{background:var(--teal);color:#fff;font-weight:600}
+.catbtn i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:#6d8f8a;white-space:nowrap}
+.catbtn.on i{color:#bfe8e2}
+.sfoot{padding:12px 16px;border-top:1px solid rgba(255,255,255,.09);font-size:10.5px;color:#5f817d;line-height:1.6}
+.sfoot a{color:#8ec4bd}
+
+/* ---------- main ---------- */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:20;background:rgba(238,242,242,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 26px}
+.toprow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.searchbox{position:relative;flex:1;min-width:230px}
+.searchbox svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--ink3)}
+#search{width:100%;padding:9px 64px 9px 33px;border:1px solid var(--line);border-radius:8px;background:#fff;font-family:inherit;font-size:13px;color:var(--ink);outline:none;transition:.15s}
+#search:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,127,118,.12)}
+#search::placeholder{color:#9dadaa}
+#clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:var(--line2);color:var(--ink2);border-radius:5px;font-size:11px;padding:3px 7px;cursor:pointer;font-family:inherit}
+#clear:hover{background:#e2e8e7}
+.tbtn{padding:9px 13px;border:1px solid var(--line);background:#fff;border-radius:8px;font-family:inherit;font-size:12.5px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.tbtn:hover{border-color:var(--teal);color:var(--teal-d)}
+.meta{margin-top:9px;font-size:11.5px;color:var(--ink3);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.meta b{font-family:var(--mono);color:var(--teal-d);font-size:12.5px}
+.kbd{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--ink3);background:#fff}
+
+.list{padding:18px 26px 60px;max-width:1080px;width:100%}
+.group{margin-bottom:26px}
+.ghead{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.gname{font-size:14px;font-weight:650;letter-spacing:.02em}
+.gmeta{font-family:var(--mono);font-size:11px;color:var(--ink3);margin-left:auto}
+
+/* ---------- card ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:8px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#c3d1cf}
+.card.open{border-color:#b6cdca;box-shadow:0 2px 12px rgba(15,39,36,.07)}
+.head{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;background:none;border:0;font-family:inherit;text-align:left;cursor:pointer;color:inherit}
+.idx{font-family:var(--mono);font-size:11px;color:#9fb0ae;flex:0 0 22px;padding-top:2px}
+.card.open .idx{color:var(--teal)}
+.ttl{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ttl b{font-size:13.5px;font-weight:600;letter-spacing:.01em}
+.ttl code{font-size:12px;color:var(--ink2);word-break:break-word}
+.card.open .ttl code{color:var(--teal-d)}
+.chev{width:16px;height:16px;flex:0 0 16px;color:var(--ink3);transition:transform .18s}
+.card.open .chev{transform:rotate(180deg)}
+.body{display:none;padding:2px 14px 14px 48px;border-top:1px solid var(--line2)}
+.card.open .body{display:block}
+.desc{margin:10px 0 12px;font-size:12.5px;color:var(--ink2);line-height:1.65;max-width:70ch}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:4px;background:#fafcfc;border:1px solid var(--line2);border-radius:8px;padding:7px 9px 8px}
+.fname{font-size:11.5px;color:var(--ink2);font-weight:550;display:flex;align-items:baseline;gap:5px;min-height:16px}
+.fname i{font-style:normal;font-family:var(--mono);font-size:10px;color:#93a5a2;letter-spacing:.02em}
+.field input{width:100%;border:1px solid #d6e0df;border-radius:6px;padding:5px 7px;font-family:var(--mono);font-size:13px;color:var(--ink);background:#fff;outline:none;transition:.14s}
+.field input:focus{border-color:var(--teal);box-shadow:0 0 0 2px rgba(13,127,118,.13)}
+.field input.bad{border-color:var(--red);background:#fdf1f0}
+.fhelp{font-size:10.5px;color:#8b9c99;line-height:1.5}
+.out{display:flex;align-items:baseline;gap:9px;margin-top:12px;padding:10px 13px;background:var(--teal-l);border:1px solid #c9e6e1;border-radius:8px;flex-wrap:wrap}
+.olabel{font-size:11.5px;color:#41706b;letter-spacing:.02em}
+.outval{font-family:var(--mono);font-size:20px;font-weight:600;color:var(--teal-d);letter-spacing:-.01em}
+.outval.bad-out{color:#a5b4b1}
+.outval.judge{font-size:13px;font-family:var(--sans);font-weight:600;line-height:1.5;display:inline-block}
+.outval.judge.ok{background:#e4f4ec;border:1px solid #b9e0cb;border-radius:6px;padding:3px 9px;color:#1c6b45}
+.outval.judge.warn{background:var(--amber-l);border:1px solid #f0d9ae;border-radius:6px;padding:3px 9px;color:var(--amber)}
+.ounit{font-family:var(--mono);font-size:12px;color:#4d7a75}
+.acts{display:flex;align-items:center;gap:12px;margin-top:11px}
+.reset{font-family:inherit;font-size:11.5px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+.reset:hover{border-color:var(--teal);color:var(--teal-d)}
+.hint{font-size:10.5px;color:#9aaba8}
+.empty{padding:48px 20px;text-align:center;color:var(--ink3);font-size:13px;line-height:1.8}
+.note{margin:24px 26px 40px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:8px;font-size:11.5px;color:var(--ink2);line-height:1.75;max-width:900px}
+.note b{color:var(--ink)}
+
+@media (max-width:860px){
+  .wrap{flex-direction:column}
+  .side{position:static;width:100%;flex:none;height:auto}
+  .catwrap{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:10px}
+  .catbtn{width:auto;flex:0 0 auto;margin:0;white-space:nowrap;flex-direction:row-reverse;gap:7px}
+  .secttl,.sfoot,.brand p{display:none}
+  .brand{padding:13px 14px;display:flex;align-items:center;gap:12px}
+  .brand h1{font-size:13px}
+  .top{padding:11px 14px}
+  .list{padding:14px 14px 44px}
+  .body{padding-left:14px}
+  .fields{grid-template-columns:1fr}
+  .note{margin:18px 14px 34px}
+  .outval{font-size:18px}
+}
+@media print{
+  .side,.top,.acts{display:none}
+  .card{break-inside:avoid;box-shadow:none}
+  .card .body{display:block!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="side">
+    <div class="brand">
+      <div>
+        <h1>污水处理计算公式速算器</h1>
+        <p>200 个公式 · 8 大模块 · 离线可用</p>
+      </div>
+      <div class="big" style="margin-left:auto">200<span>FORMULAS</span></div>
+    </div>
+    <div class="catwrap">
+      <div class="secttl">公式分类</div>
+      <div id="cats"></div>
+    </div>
+    <div class="sfoot">数据整理自公开技术文章《200 个污水废水处理计算公式示例》。<br>示例值为通用参考，实际请替换本厂数据。</div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div class="toprow">
+        <div class="searchbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="search" type="text" placeholder="搜索公式名、表达式或参数，如 污泥龄 / SVI / 需氧量" autocomplete="off" spellcheck="false">
+          <button id="clear" type="button">清除</button>
+        </div>
+        <button class="tbtn" id="expandAll" type="button">展开全部</button>
+      </div>
+      <div class="meta">
+        当前显示 <b id="count">200</b> 个公式 · 点击任意公式条展开计算器 · 输入即时出结果 · 按 <span class="kbd">/</span> 快速搜索
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="note">
+      <b>使用说明：</b>每个公式都给出表达式、可编辑参数（含单位与取值提示）和即时计算结果。参数框旁的浅色小字是取值建议与常用范围，默认值即原文示例，可「恢复示例值」一键还原。<br>
+      <b>单位提醒：</b>含水率、浓度差等按小数或百分数输入的参数已在说明中标注，mg/L 与 kg/m³ 数值相同（1 mg/L = 1 g/m³），注意部分公式要求先把 mg/L 换算成 kg/m³。<br>
+      <b>结果校核：</b>算出的数要与现场观察、化验数据、历史趋势对照；对不上时先查参数取值，再查公式适用条件，最后查现场实际状态。
+    </div>
+  </main>
+</div>
+
+<script>
+var FORMULAS = [];
+</script>
+<script>
+FORMULAS.push(
+{id:1,c:1,n:'平均日流量',e:'Q均 = V年 ÷ 365',
+ p:[['V','年总处理水量','m³',7300000,'统计年度内进入处理厂的总水量（设计或运行年报数据）']],
+ o:['Q均','m³/d',2],f:v=>v.V/365,
+ d:'年总水量摊到每一天，用于校核设计规模、估算吨水电耗与药耗的单耗基数。'},
+{id:2,c:1,n:'最高日流量',e:'Q高日 = Q均 × K日',
+ p:[['avg','平均日流量 Q均','m³/d',20000,'由公式 1 或运行报表得到的平均日流量'],['kd','日变化系数 K日','—',1.3,'设计规范取值，一般 1.1~1.5，城市规模越小取值越大']],
+ o:['Q高日','m³/d',2],f:v=>v.avg*v.kd,
+ d:'校核提升泵站、预处理构筑物与进水管渠的规模。'},
+{id:3,c:1,n:'最高时流量',e:'Q高时 = Q高日 ÷ 24 × K时',
+ p:[['qd','最高日流量 Q高日','m³/d',26000,'由公式 2 得到'],['kh','时变化系数 K时','—',1.4,'一般 1.2~1.6，小规模或合流制取值偏大']],
+ o:['Q高时','m³/h',2],f:v=>v.qd/24*v.kh,
+ d:'用于管渠、格栅、泵组的小时通过能力校核。'},
+{id:4,c:1,n:'时变化系数反算',e:'K时 = Q高时 ÷ Q高日均时',
+ p:[['qh','实测最高时流量 Q高时','m³/h',1517,'运行中某一小时的最大流量'],['qa','最高日平均时流量','m³/h',1083,'最高日流量 ÷ 24']],
+ o:['时变化系数 K时','—',3],f:v=>v.qh/v.qa,
+ d:'用实测数据反算变化系数，用于校核原设计取值是否偏小。'},
+{id:5,c:1,n:'总变化系数',e:'K总 = K日 × K时',
+ p:[['kd','日变化系数 K日','—',1.3,'一般 1.1~1.5'],['kh','时变化系数 K时','—',1.4,'一般 1.2~1.6']],
+ o:['总变化系数 K总','—',3],f:v=>v.kd*v.kh,
+ d:'峰值流量 = 平均日流量 × K总，用于全流程峰值能力校核。'},
+{id:6,c:1,n:'污染负荷',e:'W = Q × C ÷ 1000',
+ p:[['q','流量 Q','m³/d',20000,'当日处理水量'],['c','浓度 C','mg/L',350,'进水 COD 或 BOD 等指标浓度']],
+ o:['污染负荷 W','kg/d',2],f:v=>v.q*v.c/1000,
+ d:'把浓度换算成每日绝对负荷量，是物料平衡与药剂计算的基础。'},
+{id:7,c:1,n:'浓度与总量换算',e:'总量 (kg) = C × V ÷ 1000',
+ p:[['c','浓度 C','mg/L',30,'任意水质指标浓度'],['vol','水量 V','m³',500,'取样或排放对应的水量']],
+ o:['污染物总量','kg',3],f:v=>v.c*v.vol/1000,
+ d:'排污许可、总量控制与月度统计常用换算。'},
+{id:8,c:1,n:'混合水质加权',e:'C混 = (Q₁C₁ + Q₂C₂) ÷ (Q₁ + Q₂)',
+ p:[['q1','水量 Q₁','m³/d',1000,'第一股水流'],['c1','浓度 C₁','mg/L',500,'第一股水流浓度'],['q2','水量 Q₂','m³/d',2000,'第二股水流'],['c2','浓度 C₂','mg/L',200,'第二股水流浓度']],
+ o:['混合浓度 C混','mg/L',2],f:v=>(v.q1*v.c1+v.q2*v.c2)/(v.q1+v.q2),
+ d:'多股废水汇合、事故水稀释后的进水浓度核算。'},
+{id:9,c:1,n:'BOD₅/COD 比值',e:'B/C = BOD₅ ÷ COD',
+ p:[['bod','BOD₅','mg/L',180,'五日生化需氧量'],['cod','COD','mg/L',400,'化学需氧量']],
+ o:['B/C 比值','—',3],f:v=>v.bod/v.cod,
+ d:'判断可生化性：>0.45 易生化，0.3~0.45 尚可，<0.3 需水解酸化或强化预处理。'},
+{id:10,c:1,n:'凯氏氮',e:'TKN = 氨氮 + 有机氮',
+ p:[['nh','氨氮','mg/L',35,'进水氨氮实测值'],['org','有机氮','mg/L',12,'蛋白、尿素等形态氮']],
+ o:['TKN','mg/L',2],f:v=>v.nh+v.org,
+ d:'硝化需氧量与耗碱量计算的基准氮量。'},
+{id:11,c:1,n:'总氮',e:'TN = TKN + 硝态氮 + 亚硝态氮',
+ p:[['tkn','TKN','mg/L',47,'凯氏氮'],['no3','硝态氮 NO₃⁻-N','mg/L',2,'硝酸盐氮'],['no2','亚硝态氮 NO₂⁻-N','mg/L',0.5,'亚硝酸盐氮']],
+ o:['总氮 TN','mg/L',2],f:v=>v.tkn+v.no3+v.no2,
+ d:'出水总氮考核指标，是碳源投加与内回流比计算的前提。'},
+{id:12,c:1,n:'有机氮',e:'有机氮 = TN − 氨氮 − 硝态氮 − 亚硝态氮',
+ p:[['tn','总氮 TN','mg/L',49.5,'实测总氮'],['nh','氨氮','mg/L',35,'实测氨氮'],['no3','硝态氮','mg/L',2,'实测硝酸盐氮'],['no2','亚硝态氮','mg/L',0.5,'实测亚硝酸盐氮']],
+ o:['有机氮','mg/L',2],f:v=>v.tn-v.nh-v.no3-v.no2,
+ d:'间接判断氨化程度与进水工业废水混入比例。'},
+{id:13,c:1,n:'总磷与正磷酸盐差值',e:'ΔP = TP − 正磷酸盐',
+ p:[['tp','总磷 TP','mg/L',5.0,'实测总磷'],['po4','正磷酸盐','mg/L',3.2,'溶解性磷酸盐']],
+ o:['ΔP（有机磷+聚磷）','mg/L',2],f:v=>v.tp-v.po4,
+ d:'差值主要为有机磷与聚磷，指导水解与化学除磷设计。'},
+{id:14,c:1,n:'VSS/SS 比值',e:'VSS/SS = VSS ÷ SS',
+ p:[['vss','挥发性悬浮固体 VSS','mg/L',2100,'马弗炉灼烧减量'],['ss','悬浮固体 SS','mg/L',3000,'过滤烘干残量']],
+ o:['MLVSS/MLSS 比值','—',3],f:v=>v.vss/v.ss,
+ d:'活性污泥法常取 0.6~0.8，偏低说明无机泥多、泥龄偏长。'},
+{id:15,c:1,n:'溶解性 COD',e:'SCOD = 过滤后 COD（0.45 μm）',
+ p:[['scod','0.45 μm 滤膜过滤后 COD','mg/L',180,'滤后直接测定']],
+ o:['溶解性 COD','mg/L',2],f:v=>v.scod,
+ d:'SCOD 反映可被生物直接利用的溶解态有机物。'},
+{id:16,c:1,n:'颗粒态 COD',e:'PCOD = COD − SCOD',
+ p:[['cod','总 COD','mg/L',400,'未过滤水样'],['scod','溶解性 COD','mg/L',180,'滤后水样']],
+ o:['颗粒态 COD','mg/L',2],f:v=>v.cod-v.scod,
+ d:'PCOD 高时需要加强初沉或混凝，避免堵塞曝气器、增加污泥量。'},
+{id:17,c:1,n:'氮负荷',e:'N负荷 = Q × TN ÷ 1000',
+ p:[['q','流量 Q','m³/d',20000,'进水流量'],['tn','总氮 TN','mg/L',45,'进水总氮']],
+ o:['氮负荷','kgN/d',2],f:v=>v.q*v.tn/1000,
+ d:'脱氮系统设计与碳源投加计算的基础负荷。'},
+{id:18,c:1,n:'磷负荷',e:'P负荷 = Q × TP ÷ 1000',
+ p:[['q','流量 Q','m³/d',20000,'进水流量'],['tp','总磷 TP','mg/L',5,'进水总磷']],
+ o:['磷负荷','kgP/d',2],f:v=>v.q*v.tp/1000,
+ d:'化学除磷药剂投加量的计算起点。'},
+{id:19,c:1,n:'氨氮负荷',e:'N氨负荷 = Q × 氨氮 ÷ 1000',
+ p:[['q','流量 Q','m³/d',20000,'进水流量'],['nh','氨氮','mg/L',35,'进水氨氮']],
+ o:['氨氮负荷','kgN/d',2],f:v=>v.q*v.nh/1000,
+ d:'对应硝化需氧量与耗碱量，也是硝化池容积校核依据。'},
+{id:20,c:1,n:'单位水量污染物负荷',e:'w = W ÷ Q',
+ p:[['w','污染物负荷 W','kg/d',7000,'按公式 6 计算'],['q','流量 Q','m³/d',20000,'对应流量']],
+ o:['单位负荷 w','kg/m³',3],f:v=>v.w/v.q,
+ d:'等于进水浓度 ÷ 1000，用于校核单耗与数据合理性。'},
+{id:21,c:2,n:'格栅栅隙数量',e:'n = Q ÷ (b × h × v)',
+ p:[['q','设计流量 Q','m³/s',0.35,'过栅总流量'],['b','栅隙宽度 b','m',0.005,'粗格栅 15~25 mm、细格栅 3~10 mm'],['h','栅前水深 h','m',0.5,'栅前渠内有效水深'],['v','过栅流速 v','m/s',0.8,'一般 0.6~1.0 m/s，防止栅前沉积']],
+ o:['栅隙数量 n','个',0],f:v=>v.q/(v.b*v.h*v.v),
+ d:'得到理论过水缝隙数，实际按整数取整并加 10%~20% 余量。'},
+{id:22,c:2,n:'格栅槽宽',e:'B = n × b + (n − 1) × s',
+ p:[['n','栅隙数量 n','个',175,'公式 21 结果'],['b','栅隙宽度 b','m',0.005,'与栅条配套的缝隙'],['s','栅条厚度 s','m',0.003,'常用 2~10 mm']],
+ o:['格栅槽宽 B','m',3],f:v=>v.n*v.b+(v.n-1)*v.s,
+ d:'槽宽决定土建尺寸，还需按最大流量加 0.2~0.3 m 超高与安装间隙。'},
+{id:23,c:2,n:'过栅流速校核',e:'v = Q ÷ (b × h × n)',
+ p:[['q','设计流量 Q','m³/s',0.35,'过栅流量'],['b','栅隙宽度 b','m',0.005,'栅缝净宽'],['h','栅前水深 h','m',0.5,'有效水深'],['n','栅隙数量 n','个',175,'实际栅缝数']],
+ o:['过栅流速 v','m/s',3],f:v=>v.q/(v.b*v.h*v.n),
+ d:'流速过低栅前淤积、过高则栅渣被冲过栅，一般控制在 0.6~1.0 m/s。'},
+{id:24,c:2,n:'格栅水头损失',e:'h损 = ξ × v² ÷ (2g) × (1 ÷ 0.7)',
+ p:[['xi','阻力系数 ξ','—',2.42,'栅条断面形状系数，锐边矩形约 2.42'],['v','过栅流速 v','m/s',0.8,'公式 23 结果']],
+ o:['水头损失 h损','m',3],f:v=>v.xi*v.v*v.v/(2*9.81)/0.7,
+ d:'除以 0.7 是考虑栅渣堵塞后损失增大，一般控制在 0.1~0.25 m。'},
+{id:25,c:2,n:'沉砂池停留时间',e:'t = V ÷ Q',
+ p:[['vol','池有效容积 V','m³',30,'水下部容积'],['q','流量 Q','m³/h',1260,'对应小时流量']],
+ o:['停留时间 t','s',0],f:v=>v.vol/v.q*3600,
+ d:'平流沉砂池一般 30~60 s，曝气沉砂池 2~5 min。'},
+{id:26,c:2,n:'沉砂池表面负荷',e:'q = Q ÷ A',
+ p:[['q','流量 Q','m³/h',1260,'设计小时流量'],['a','池表面积 A','m²',50,'水面面积']],
+ o:['表面负荷 q','m³/(m²·h)',2],f:v=>v.q/v.a,
+ d:'一般 100~200 m³/(m²·h)（沉砂池远高于沉淀池），偏低则池容偏大。'},
+{id:27,c:2,n:'初沉池表面负荷',e:'q = Q ÷ A',
+ p:[['q','流量 Q','m³/h',1250,'设计流量'],['a','池表面积 A','m²',700,'沉淀池水面面积']],
+ o:['表面负荷 q','m³/(m²·h)',2],f:v=>v.q/v.a,
+ d:'初沉池一般 1.0~2.0 m³/(m²·h)，超过则 SS 去除率下降。'},
+{id:28,c:2,n:'初沉池沉淀时间',e:'t = V ÷ Q',
+ p:[['vol','有效容积 V','m³',2100,'池面积 × 有效水深'],['q','流量 Q','m³/h',1250,'设计流量']],
+ o:['沉淀时间 t','h',2],f:v=>v.vol/v.q,
+ d:'初沉池一般 1.5~2.0 h，过短则细小悬浮物去除不足。'},
+{id:29,c:2,n:'初沉池污泥量',e:'V泥 = Q × (SS进 − SS出) ÷ [1000 × (1 − 含水率) × ρ]',
+ p:[['q','流量 Q','m³/d',20000,'设计流量'],['ssi','进水 SS','mg/L',250,'进水悬浮固体'],['sso','出水 SS','mg/L',100,'初沉出水悬浮固体'],['p','污泥含水率','小数',0.97,'初沉污泥一般 96%~98%，按小数输入'],['rho','污泥密度 ρ','kg/m³',1000,'近似取 1000']],
+ o:['湿污泥量 V泥','m³/d',2],f:v=>v.q*(v.ssi-v.sso)/(1000*(1-v.p)*v.rho),
+ d:'结果用于排泥泵能力与污泥浓缩池规模校核。'},
+{id:30,c:2,n:'调节池容积（积分法）',e:'V = 最大累积盈余 − 最小累积亏缺',
+ p:[['max','最大累积盈余','m³',180,'逐时水量平衡曲线的正向峰值'],['min','最小累积亏缺','m³',-220,'逐时水量平衡曲线的负向谷值，输入负值']],
+ o:['调节池有效容积 V','m³',0],f:v=>v.max-v.min,
+ d:'用累计曲线法得出的调蓄容积，比最大时流量法更贴合实际运行。'},
+{id:31,c:2,n:'调节池停留时间',e:'t = V ÷ Q',
+ p:[['vol','有效容积 V','m³',400,'公式 30 结果'],['q','平均小时流量 Q','m³/h',50,'进水平均流量']],
+ o:['停留时间 t','h',2],f:v=>v.vol/v.q,
+ d:'一般 6~12 h，水质波动大或含难降解废水时取更长。'},
+{id:32,c:2,n:'调节池搅拌功率',e:'P = V × w',
+ p:[['vol','有效容积 V','m³',400,'池容'],['w','单位搅拌功率 w','W/m³',4,'机械搅拌 4~8，大气泡曝气 2~4']],
+ o:['搅拌功率 P','W',0],f:v=>v.vol*v.w,
+ d:'换算成 kW 除 1000，用于选搅拌机或曝气风机。'},
+{id:33,c:2,n:'事故池容积',e:'V = 最大泄漏量 + 消防水量 − 围堰有效容积',
+ p:[['leak','最大泄漏量','m³',200,'单次事故最大泄漏'],['fire','消防水量','m³',720,'消防用水总量'],['berm','围堰有效容积','m³',180,'围堰内可蓄容积']],
+ o:['事故池容积 V','m³',0],f:v=>v.leak+v.fire-v.berm,
+ d:'结果必须 ≥ 0，按最不利事故情景核算并留 10%~20% 余量。'},
+{id:34,c:2,n:'隔油池停留时间',e:'t = V ÷ Q',
+ p:[['vol','有效容积 V','m³',60,'池容'],['q','流量 Q','m³/h',20,'设计流量']],
+ o:['停留时间 t','h',2],f:v=>v.vol/v.q,
+ d:'平流隔油池一般 1.5~3 h，乳化油需配合破乳与气浮。'},
+{id:35,c:2,n:'气浮池气固比',e:'A/S = (Qr × C × f × P) ÷ (Q × S₀)',
+ p:[['qr','回流溶气水量 Qr','m³/h',10,'加压溶气回流水量'],['c','溶气效率常数 C','g/m³',60,'常压饱和溶气量，约 18~60'],['f','溶解度系数 f','—',0.7,'一般 0.5~0.8'],['p','溶气压力 P','atm',5,'表压 3~6 atm'],['q','进水流量 Q','m³/h',50,'气浮处理水量'],['s0','进水悬浮物 S₀','g/m³',800,'即 mg/L 数值']],
+ o:['气固比 A/S','—',4],f:v=>(v.qr*v.c*v.f*v.p)/(v.q*v.s0),
+ d:'气固比一般 0.02~0.06，越高去除率越好但能耗上升。'},
+{id:36,c:2,n:'气浮回流比',e:'R = Qr ÷ Q',
+ p:[['qr','回流水量 Qr','m³/h',10,'溶气回流水量'],['q','进水流量 Q','m³/h',50,'总处理水量']],
+ o:['回流比 R','%',1],f:v=>v.qr/v.q*100,
+ d:'部分回流式气浮一般 20%~40%，全回流式可达 100%。'},
+{id:37,c:2,n:'气浮池面积',e:'A = Q ÷ q',
+ p:[['q','流量 Q','m³/h',50,'设计流量'],['qs','表面负荷 q','m³/(m²·h)',6,'一般 4~8']],
+ o:['气浮池面积 A','m²',2],f:v=>v.q/v.qs,
+ d:'按面积与长宽比确定池型，需校核分离区停留时间 ≥ 20 min。'},
+{id:38,c:2,n:'混凝剂投加量',e:'m = Q × C投 ÷ 1000',
+ p:[['q','流量 Q','m³/h',500,'设计流量'],['c','投加浓度 C投','mg/L',40,'PAC 一般 20~80 mg/L']],
+ o:['投加量 m','kg/h',2],f:v=>v.q*v.c/1000,
+ d:'再除以商品药液有效含量与配比浓度即为实际流量。'},
+{id:39,c:2,n:'混合阶段 G 值',e:'G = √(P ÷ (μV))',
+ p:[['pw','混合功率 P','W',500,'搅拌机或水泵输入功率'],['mu','动力黏度 μ','Pa·s',0.001,'20 ℃ 水约 0.001'],['vol','混合池容积 V','m³',2,'有效容积']],
+ o:['速度梯度 G','s⁻¹',0],f:v=>Math.sqrt(v.pw/(v.mu*v.vol)),
+ d:'快速混合 G 一般 500~1000 s⁻¹，絮凝段 20~70 s⁻¹。'},
+{id:40,c:2,n:'GT 值',e:'GT = G × T',
+ p:[['g','速度梯度 G','s⁻¹',500,'公式 39 结果'],['t','停留时间 T','s',30,'混合或絮凝时间']],
+ o:['GT 值','—',0],f:v=>v.g*v.t,
+ d:'快速混合 GT 常取 10000~100000，絮凝 10000~100000，是絮体长大的关键判据。'},
+{id:41,c:3,n:'污泥龄（完整式）',e:'θc = (V × MLSS) ÷ (Qw × Xr + Qe × Xe)',
+ p:[['vol','曝气池容积 V','m³',5000,'生化池有效容积'],['mlss','MLSS','kg/m³',3.5,'即 3500 mg/L，单位换算为 kg/m³'],['qw','剩余污泥量 Qw','m³/d',200,'每日排泥量'],['xr','回流污泥浓度 Xr','kg/m³',8,'一般 6~10'],['qe','出水流量 Qe','m³/d',19800,'出水量'],['xe','出水 SS 浓度 Xe','kg/m³',0.01,'即 10 mg/L']],
+ o:['污泥龄 θc','d',2],f:v=>(v.vol*v.mlss)/(v.qw*v.xr+v.qe*v.xe),
+ d:'脱氮要求 θc ≥ 10~20 d，除磷需要较短泥龄，二者需平衡。'},
+{id:42,c:3,n:'污泥龄（简化式）',e:'θc = V × MLSS ÷ (Qw × Xr)',
+ p:[['vol','曝气池容积 V','m³',5000,'生化池容积'],['mlss','MLSS','kg/m³',3.5,'混合液浓度'],['qw','剩余污泥量 Qw','m³/d',200,'排泥量'],['xr','回流污泥浓度 Xr','kg/m³',8,'回流污泥浓度']],
+ o:['污泥龄 θc','d',2],f:v=>(v.vol*v.mlss)/(v.qw*v.xr),
+ d:'忽略出水带泥，用于日常快速核算，结果略偏大。'},
+{id:43,c:3,n:'食微比 F/M',e:'F/M = Q × So ÷ (V × MLVSS)',
+ p:[['q','流量 Q','m³/d',20000,'进水流量'],['so','进水 BOD₅ So','kg/m³',0.20,'即 200 mg/L'],['vol','曝气池容积 V','m³',5000,'有效容积'],['mlvss','MLVSS','kg/m³',2.45,'一般 MLSS 的 0.7 倍']],
+ o:['F/M','kgBOD/(kgMLVSS·d)',3],f:v=>(v.q*v.so)/(v.vol*v.mlvss),
+ d:'延时曝气 0.05~0.15，常规 0.2~0.4，高负荷 >0.5；是容积与需氧量的核心参数。'},
+{id:44,c:3,n:'容积负荷',e:'Nv = Q × So ÷ V',
+ p:[['q','流量 Q','m³/d',20000,'进水流量'],['so','进水 BOD₅ So','kg/m³',0.20,'进水有机底物'],['vol','曝气池容积 V','m³',5000,'有效容积']],
+ o:['容积负荷 Nv','kgBOD/(m³·d)',3],f:v=>v.q*v.so/v.vol,
+ d:'常规活性污泥法 0.4~1.2，高则容积小但剩余污泥多。'},
+{id:45,c:3,n:'负荷互换',e:'F/M = Nv ÷ MLVSS',
+ p:[['nv','容积负荷 Nv','kgBOD/(m³·d)',0.8,'公式 44 结果'],['mlvss','MLVSS','kg/m³',2.45,'混合液挥发性浓度']],
+ o:['F/M','kgBOD/(kgMLVSS·d)',3],f:v=>v.nv/v.mlvss,
+ d:'两种负荷表达方式的换算，便于与设计手册对照。'},
+{id:46,c:3,n:'好氧池容积（污泥负荷法）',e:'V = Q × (So − Se) ÷ (F/M × MLVSS)',
+ p:[['q','流量 Q','m³/d',20000,'进水流量'],['so','进水 BOD₅ So','kg/m³',0.20,'进水浓度'],['se','出水 BOD₅ Se','kg/m³',0.01,'出水浓度'],['fm','F/M','kgBOD/(kgMLVSS·d)',0.20,'选定污泥负荷'],['mlvss','MLVSS','kg/m³',2.5,'设计混合液浓度']],
+ o:['好氧池容积 V','m³',0],f:v=>v.q*(v.so-v.se)/(v.fm*v.mlvss),
+ d:'按去除负荷倒算池容，是最常用的池容确定方法。'},
+{id:47,c:3,n:'好氧池容积（泥龄法）',e:'V = θc × Y × Q × (So − Se) ÷ [MLVSS × (1 + Kd × θc)]',
+ p:[['tc','污泥龄 θc','d',25,'设计泥龄'],['y','产率系数 Y','kgVSS/kgBOD',0.6,'一般 0.4~0.8'],['q','流量 Q','m³/d',20000,'进水流量'],['ds','So − Se','kg/m³',0.19,'进出水 BOD 差'],['mlvss','MLVSS','kg/m³',2.5,'混合液浓度'],['kd','衰减系数 Kd','d⁻¹',0.05,'一般 0.05~0.1']],
+ o:['好氧池容积 V','m³',0],f:v=>(v.tc*v.y*v.q*v.ds)/(v.mlvss*(1+v.kd*v.tc)),
+ d:'考虑内源衰减，泥龄法池容通常大于污泥负荷法，用于长泥龄脱氮系统。'},
+{id:48,c:3,n:'好氧池容积（HRT 法）',e:'V = Q × HRT ÷ 24',
+ p:[['q','流量 Q','m³/d',20000,'进水流量'],['hrt','水力停留时间 HRT','h',8,'好氧段一般 6~12 h']],
+ o:['好氧池容积 V','m³',0],f:v=>v.q*v.hrt/24,
+ d:'按经验停留时间估算，多用于方案阶段粗算。'},
+{id:49,c:3,n:'水力停留时间',e:'HRT = V ÷ Q',
+ p:[['vol','池容积 V','m³',5000,'有效容积'],['q','流量 Q','m³/h',1000,'进水小时流量']],
+ o:['HRT','h',2],f:v=>v.vol/v.q,
+ d:'实际 HRT 需扣除回流流量，内回流大时实际停留时间显著缩短。'},
+{id:50,c:3,n:'剩余污泥量（产率系数法）',e:'ΔX = Y × Q × (So − Se) − Kd × V × MLVSS + f × Q × (SSo − SSe)',
+ p:[['y','产率系数 Y','kgVSS/kgBOD',0.5,'一般 0.4~0.8'],['q','流量 Q','m³/d',20000,'进水流量'],['ds','So − Se','kg/m³',0.19,'BOD 去除量浓度差'],['kd','衰减系数 Kd','d⁻¹',0.05,'一般 0.05~0.1'],['vol','池容 V','m³',7600,'好氧池容积'],['mlvss','MLVSS','kg/m³',2.5,'混合液浓度'],['ff','惰性系数 f','—',0.6,'进水 SS 中不可降解比例'],['dss','SSo − SSe','kg/m³',0.18,'进出水 SS 差']],
+ o:['剩余污泥量 ΔX','kgMLSS/d',0,'由三项：合成量 − 内源衰减 + 惰性悬浮物累积'],
+ f:v=>v.y*v.q*v.ds-v.kd*v.vol*v.mlvss+v.ff*v.q*v.dss,
+ d:'用于污泥处理系统规模、脱水机台时与排泥计划制定。'}
+);
+
+FORMULAS.push(
+{id:51,c:3,n:'剩余污泥量（简化）',e:'ΔX ≈ Yobs × Q × (So − Se)',
+ p:[['yobs','表观产率系数 Yobs','kgMLSS/kgBOD',0.4,'一般 0.3~0.5，可按公式 52 计算'],['q','流量 Q','m³/d',20000,'进水流量'],['ds','So − Se','kg/m³',0.19,'进出水 BOD 差']],
+ o:['剩余污泥量 ΔX','kg/d',0],f:v=>v.yobs*v.q*v.ds,
+ d:'忽略进水惰性悬浮物，用于日常估算与泥量平衡校核。'},
+{id:52,c:3,n:'表观产率系数',e:'Yobs = Y ÷ (1 + Kd × θc)',
+ p:[['y','产率系数 Y','kgVSS/kgBOD',0.6,'一般 0.4~0.8'],['kd','衰减系数 Kd','d⁻¹',0.05,'一般 0.05~0.1'],['tc','污泥龄 θc','d',25,'设计泥龄']],
+ o:['Yobs','kgMLSS/kgBOD',3],f:v=>v.y/(1+v.kd*v.tc),
+ d:'泥龄越长，表观产率越低，剩余污泥越少但需氧与池容越大。'},
+{id:53,c:3,n:'污泥回流比',e:'R = Qr ÷ Q',
+ p:[['qr','回流污泥量 Qr','m³/h',800,'回流泵实际流量'],['q','进水流量 Q','m³/h',1000,'进水流量']],
+ o:['回流比 R','%',1],f:v=>v.qr/v.q*100,
+ d:'一般 50%~100%，回流比不足会导致曝气池 MLSS 掉、二沉池泥位升高。'},
+{id:54,c:3,n:'回流污泥浓度',e:'Xr = 10⁶ ÷ SVI',
+ p:[['svi','污泥容积指数 SVI','mL/g',150,'一般 80~180，>200 为膨胀']],
+ o:['回流污泥浓度 Xr','mg/L',0,'同时等于 kg/m³ ÷ 1000'],
+ f:v=>1000000/v.svi,
+ d:'SVI 越低泥越密实，回流浓度越高，所需回流比越小。'},
+{id:55,c:3,n:'内回流比',e:'r = Q内 ÷ Q',
+ p:[['qi','内回流量 Q内','m³/h',3000,'好氧末端至缺氧段回流量'],['q','进水流量 Q','m³/h',1000,'进水流量']],
+ o:['内回流比 r','%',1],f:v=>v.qi/v.q*100,
+ d:'AAO 系统一般 100%~400%，过高会带入溶解氧抑制反硝化。'},
+{id:56,c:3,n:'理论脱氮效率',e:'η = (r + R) ÷ (1 + r + R)',
+ p:[['r','内回流比 r','%',300,'按百分数输入'],['rr','污泥回流比 R','%',100,'按百分数输入']],
+ o:['理论脱氮效率 η','%',1],f:v=>(v.r+v.rr)/(100+v.r+v.rr)*100,
+ d:'基于回流比的理论上限，实际受碳源、DO、温度限制通常低 10%~20%。'},
+{id:57,c:3,n:'实际脱氮效率',e:'η实 = (TN进 − TN出) ÷ TN进 × 100%',
+ p:[['tni','进水 TN','mg/L',45,'进水总氮'],['tno','出水 TN','mg/L',12,'出水总氮']],
+ o:['实际脱氮效率 η实','%',1],f:v=>(v.tni-v.tno)/v.tni*100,
+ d:'与理论值差距过大时，先查内回流是否到位、碳源是否足够、缺氧区 DO 是否偏高。'},
+{id:58,c:3,n:'内回流携氧量',e:'DO携 = r × Q × DO末端',
+ p:[['r','内回流比 r','%',300,'按百分数输入'],['q','进水流量 Q','m³/h',1000,'进水流量'],['dob','好氧末端 DO','mg/L',2.0,'末端溶解氧浓度']],
+ o:['携氧量 DO携','kg/h',2],f:v=>v.r/100*v.q*v.dob/1000,
+ d:'携氧量越大，缺氧区实际碳源被氧化越多，反硝化能力被削弱。'},
+{id:59,c:3,n:'硝化需氧量',e:'O₂ = 4.57 × Q × (TKN进 − TKN出) ÷ 1000',
+ p:[['q','流量 Q','m³/d',20000,'进水流量'],['tki','进水 TKN','mg/L',45,'进水凯氏氮'],['tko','出水 TKN','mg/L',3,'出水凯氏氮']],
+ o:['硝化需氧量 O₂','kgO₂/d',0,'4.57 为氨氮完全氧化为硝酸盐的理论需氧系数'],
+ f:v=>4.57*v.q*(v.tki-v.tko)/1000,
+ d:'硝化需氧通常占总需氧量 40%~60%，除碳负荷低的厂甚至更高。'},
+{id:60,c:3,n:'碳化需氧量',e:'O₁ = Q × (So − Se) × 1.47 − 1.42 × ΔXv',
+ p:[['q','流量 Q','m³/d',20000,'进水流量'],['ds','So − Se','kg/m³',0.19,'进出水 BOD 差'],['dxv','ΔXv（挥发性剩余污泥）','kgVSS/d',1200,'排泥中挥发性固体量']],
+ o:['碳化需氧量 O₁','kgO₂/d',0],f:v=>v.q*v.ds*1.47-1.42*v.dxv,
+ d:'1.47 为有机物完全氧化的需氧系数，1.42 为细胞物质自身氧化的耗氧量。'},
+{id:61,c:3,n:'碳化需氧量（简化）',e:'O₁ ≈ Q × (So − Se) × 0.6',
+ p:[['q','流量 Q','m³/d',20000,'进水流量'],['ds','So − Se','kg/m³',0.19,'进出水 BOD 差']],
+ o:['碳化需氧量 O₁','kgO₂/d',0],f:v=>v.q*v.ds*0.6,
+ d:'经验系数 0.6 已包含污泥自身氧化扣除，方案阶段粗算够用。'},
+{id:62,c:3,n:'内源呼吸需氧量',e:'O₃ = b × V × MLVSS',
+ p:[['b','自氧化系数 b','d⁻¹',0.1,'一般 0.05~0.1'],['vol','池容 V','m³',6000,'好氧池容积'],['mlvss','MLVSS','kg/m³',2.5,'混合液浓度']],
+ o:['内源呼吸需氧量 O₃','kgO₂/d',0],f:v=>v.b*v.vol*v.mlvss,
+ d:'长泥龄系统该项占比可达 20%~30%，是低负荷运行时曝气量偏高的主因。'},
+{id:63,c:3,n:'总需氧量',e:'O总 = O₁ + O₂ + O₃',
+ p:[['o1','碳化需氧量 O₁','kgO₂/d',3882,'公式 60/61'],['o2','硝化需氧量 O₂','kgO₂/d',3839,'公式 59'],['o3','内源呼吸需氧量 O₃','kgO₂/d',1500,'公式 62']],
+ o:['总需氧量 O总','kgO₂/d',0],f:v=>v.o1+v.o2+v.o3,
+ d:'再除以 24 得到平均小时需氧量，用于风机与曝气器选型。'},
+{id:64,c:3,n:'峰值需氧量',e:'O峰 = O总 ÷ 24 × K峰',
+ p:[['ot','总需氧量 O总','kgO₂/d',9221,'公式 63'],['k','峰值系数 K峰','—',1.3,'一般 1.2~1.5，按水量波动取']],
+ o:['峰值需氧量 O峰','kgO₂/h',2],f:v=>v.ot/24*v.k,
+ d:'曝气器与鼓风机按峰值配置，否则高峰时段容易缺氧。'},
+{id:65,c:3,n:'标准氧转移速率 SOTR',e:'SOTR = O需 × Cs标准 ÷ [α × β × (Cs现场 − DO) × θ^(T−20)]',
+ p:[['o','现场需氧量 O需','kg/h',499,'公式 64 峰值需氧'],['cs','标准清水饱和 DO Cs标准','mg/L',9.17,'20 ℃ 清水饱和值'],['alpha','α（氧转移系数修正）','—',0.7,'污水 0.4~0.8'],['beta','β（饱和浓度修正）','—',0.95,'一般 0.9~1.0'],['cf','现场饱和 DO Cs现场','mg/L',8.0,'按水温与水质修正'],['dob','实际 DO','mg/L',2.0,'运行时控制值'],['theta','温度系数 θ','—',1.024,'常用 1.024'],['t','水温 T','℃',25,'夏季水温']],
+ o:['SOTR','kgO₂/h',0],f:v=>v.o*v.cs/(v.alpha*v.beta*(v.cf-v.dob)*Math.pow(v.theta,v.t-20)),
+ d:'SOTR 是厂家标态条件下的供氧能力，高于现场需氧量才能保证不缺氧。'},
+{id:66,c:3,n:'曝气器数量',e:'n = O峰 ÷ 单只实际供氧能力',
+ p:[['op','峰值需氧量 O峰','kg/h',499,'公式 64'],['q','单只实际供氧能力','kg/h',0.27,'公式 67 结果']],
+ o:['曝气器数量 n','只',0],f:v=>v.op/v.q,
+ d:'实际按整数向上取整并布置均匀，同时校核单只服务面积 0.2~0.5 m²。'},
+{id:67,c:3,n:'单只实际供氧能力',e:'q实 = q标 × α × β × 堵塞系数',
+ p:[['qs','标态供氧能力 q标','kg/h',0.6,'厂家样本清水值'],['alpha','α','—',0.7,'污水修正 0.4~0.8'],['beta','β','—',0.95,'一般 0.9~1.0'],['k','堵塞系数','—',0.7,'长期运行 0.6~0.8']],
+ o:['实际供氧能力 q实','kg/h',3],f:v=>v.qs*v.alpha*v.beta*v.k,
+ d:'选型时不要直接使用样本清水值，必须按污水与老化条件打折。'},
+{id:68,c:3,n:'鼓风机风量',e:'Q风 = O峰 ÷ (0.28 × η × h修正)',
+ p:[['op','峰值需氧量 O峰','kg/h',499,'公式 64'],['eta','氧利用率 η','小数',0.20,'微孔曝气 0.15~0.25，按小数输入'],['h','水深修正系数','—',0.9,'浅水或高海拔取小于 1']],
+ o:['标准风量 Q风','m³/h',0],f:v=>v.op/(0.28*v.eta*v.h),
+ d:'0.28 为空气密度与氧质量分数换算系数；风量还需校核曝气器允许气量范围。'},
+{id:69,c:3,n:'鼓风机风压',e:'P = 水深 × 9.81 + 管路损失 + 安全余量',
+ p:[['h','曝气水深','m',5,'曝气器淹没深度'],['loss','管路损失','kPa',3,'管道与曝气器阻力，一般 2~5'],['safe','安全余量','kPa',2,'一般 1~3']],
+ o:['风压 P','kPa',2],f:v=>v.h*9.81+v.loss+v.safe,
+ d:'风压不足会导致曝气不均、末端曝气器不出气；过高则能耗上升。'},
+{id:70,c:3,n:'管道沿程损失',e:'hf = i × L',
+ p:[['i','水力坡降 i','m/m',0.008,'按流量管径查表'],['l','管长 L','m',100,'管道长度']],
+ o:['沿程损失 hf','m',2],f:v=>v.i*v.l,
+ d:'空气管道沿程损失一般控制在总风压的 5% 以内。'},
+{id:71,c:3,n:'管道局部损失',e:'hj = ξ × v² ÷ (2g)',
+ p:[['xi','局部阻力系数 ξ','—',5,'弯头、三通、阀门叠加值'],['v','流速 v','m/s',10,'管内气速或水速']],
+ o:['局部损失 hj','m',3],f:v=>v.xi*v.v*v.v/(2*9.81),
+ d:'气速过高损失呈平方增长，空气干管一般控制 10~15 m/s。'},
+{id:72,c:3,n:'硝化耗碱量',e:'ALK耗 = 7.14 × Q × (氨氮进 − 氨氮出) ÷ 1000',
+ p:[['q','流量 Q','m³/d',20000,'进水流量'],['nhi','进水氨氮','mg/L',35,'进水氨氮'],['nho','出水氨氮','mg/L',2,'出水氨氮']],
+ o:['耗碱量 ALK耗','kgCaCO₃/d',0],f:v=>7.14*v.q*(v.nhi-v.nho)/1000,
+ d:'每氧化 1 g 氨氮消耗 7.14 g 碱度（以 CaCO₃ 计），碱度不足会导致 pH 崩溃。'},
+{id:73,c:3,n:'反硝化产碱量',e:'ALK产 = 3.57 × Q × (硝态氮进 − 硝态氮出) ÷ 1000',
+ p:[['q','流量 Q','m³/d',20000,'进水流量'],['no3i','进水硝态氮','mg/L',25,'缺氧段进水硝酸盐氮'],['no3o','出水硝态氮','mg/L',5,'缺氧段出水硝酸盐氮']],
+ o:['产碱量 ALK产','kgCaCO₃/d',0],f:v=>3.57*v.q*(v.no3i-v.no3o)/1000,
+ d:'反硝化可回收约一半硝化消耗的碱度，是内回流存在的额外收益。'},
+{id:74,c:3,n:'剩余碱度',e:'ALK余 = ALK进 − ALK耗 + ALK产 + ALK外加',
+ p:[['c','进水碱度浓度','mg/L',300,'以 CaCO₃ 计'],['q','流量 Q','m³/d',20000,'进水流量'],['cons','硝化耗碱 ALK耗','kgCaCO₃/d',4712,'公式 72'],['prod','反硝化产碱 ALK产','kgCaCO₃/d',1428,'公式 73'],['add','外加碱度','kgCaCO₃/d',0,'投加药剂折算量']],
+ o:['剩余碱度 ALK余','kgCaCO₃/d',0],f:v=>v.c*v.q/1000-v.cons+v.prod+v.add,
+ d:'折算成浓度需再 ÷ Q × 1000；出水剩余碱度宜保持 ≥ 50~70 mg/L。'},
+{id:75,c:3,n:'碳酸氢钠补碱量',e:'m = ΔALK × Q ÷ 1000 ÷ 0.595',
+ p:[['da','需补充碱度 ΔALK','mg/L',30,'剩余碱度差值'],['q','流量 Q','m³/d',20000,'进水流量']],
+ o:['碳酸氢钠投加量','kg/d',0],f:v=>v.da*v.q/1000/0.595,
+ d:'0.595 为 NaHCO₃ 折 CaCO₃ 的当量系数，纯度不足时还需再除纯度。'},
+{id:76,c:3,n:'碳酸钠补碱量',e:'m = ΔALK × Q ÷ 1000 ÷ 0.943',
+ p:[['da','需补充碱度 ΔALK','mg/L',30,'剩余碱度差值'],['q','流量 Q','m³/d',20000,'进水流量']],
+ o:['碳酸钠投加量','kg/d',0],f:v=>v.da*v.q/1000/0.943,
+ d:'Na₂CO₃ 当量系数 0.943，单位碱度成本通常低于碳酸氢钠。'},
+{id:77,c:3,n:'硝化菌安全污泥龄',e:'θc安全 = SF × θc最小',
+ p:[['sf','安全系数 SF','—',2.5,'一般 2~3'],['tcm','最小世代时间 θc最小','d',8,'公式 78']],
+ o:['设计污泥龄 θc安全','d',1],f:v=>v.sf*v.tcm,
+ d:'冬季低温时最小世代时间显著延长，设计泥龄必须按最不利水温核算。'},
+{id:78,c:3,n:'硝化菌最小世代时间',e:'θc最小 = 1 ÷ μ(T)，μ(T) = μ(20℃) × θ^(T−20)',
+ p:[['mu20','μ(20℃)','d⁻¹',0.5,'20 ℃ 最大比增长速率，一般 0.3~0.8'],['theta','温度系数 θ','—',1.10,'硝化菌常用 1.07~1.12'],['t','实际水温 T','℃',12,'冬季最低水温']],
+ o:['θc最小','d',2],f:v=>1/(v.mu20*Math.pow(v.theta,v.t-20)),
+ d:'温度每降 1 ℃，硝化速率约降 10%，这是冬季氨氮超标最常见的原因。'},
+{id:79,c:3,n:'污泥容积指数 SVI',e:'SVI = (SV30 × 10) ÷ MLSS',
+ p:[['sv','SV30','%',35,'沉降比，按百分数输入'],['mlss','MLSS','g/L',3.5,'即 kg/m³']],
+ o:['SVI','mL/g',0],f:v=>v.sv*10/v.mlss,
+ d:'SVI 80~150 良好，150~200 偏松散，>200 判断为污泥膨胀。'},
+{id:80,c:3,n:'污泥沉降比 SV30',e:'SV30 = 沉降 30 min 污泥体积 ÷ 取样体积 × 100%',
+ p:[['vs','30 min 沉降污泥体积','mL',220,'1000 mL 量筒读数'],['vt','取样体积','mL',1000,'量筒总体积']],
+ o:['SV30','%',1],f:v=>v.vs/v.vt*100,
+ d:'现场最常用的巡检指标，与 SVI、MLSS 联动判断污泥状态。'},
+{id:81,c:4,n:'缺氧池容积（反硝化速率法）',e:'V缺 = N需去除 ÷ (SDNR × MLVSS)',
+ p:[['n','需去除氮量','kgN/h',120,'按小时计的脱氮负荷'],['sdnr','比反硝化速率 SDNR','kgN/(kgMLVSS·h)',0.0015,'20 ℃ 一般 0.001~0.003'],['mlvss','MLVSS','kg/m³',2.8,'缺氧区混合液浓度']],
+ o:['缺氧池容积 V缺','m³',0],f:v=>v.n/(v.sdnr*v.mlvss),
+ d:'注意 SDNR 单位是每小时，若用每天值需与日负荷配套，否则结果差 24 倍。'},
+{id:82,c:4,n:'反硝化速率温度修正',e:'SDNR(T) = SDNR(20℃) × θ^(T−20)',
+ p:[['sdnr20','SDNR(20℃)','kgN/(kgMLSS·d)',0.04,'20 ℃ 实测或设计值'],['theta','温度系数 θ','—',1.08,'一般 1.06~1.10'],['t','水温 T','℃',12,'冬季水温']],
+ o:['SDNR(T)','kgN/(kgMLSS·d)',4],f:v=>v.sdnr20*Math.pow(v.theta,v.t-20),
+ d:'低温反硝化速率下降，需相应加大缺氧池容积或延长停留时间。'},
+{id:83,c:4,n:'缺氧池实际 HRT',e:'HRT = V缺 ÷ [Q × (1 + r + R)]',
+ p:[['vol','缺氧池容积 V缺','m³',2500,'缺氧区有效容积'],['q','进水流量 Q','m³/h',1000,'进水流量'],['r','内回流比 r','%',300,'百分数输入'],['rr','污泥回流比 R','%',100,'百分数输入']],
+ o:['实际 HRT','h',2],f:v=>v.vol/(v.q*(1+v.r/100+v.rr/100)),
+ d:'实际停留时间按总流量计，一般要求 1~2 h，过短反硝化不彻底。'},
+{id:84,c:4,n:'缺氧池与好氧池容积比',e:'比值 = V缺 ÷ V好',
+ p:[['va','缺氧池容积 V缺','m³',2500,'缺氧区容积'],['vo','好氧池容积 V好','m³',10000,'好氧区容积']],
+ o:['容积比 V缺:V好','比值',3],f:v=>v.va/v.vo,
+ d:'常见 1:3~1:4；进水碳氮比低或要求深度脱氮时可提高到 1:1.5。'},
+{id:85,c:4,n:'厌氧池容积',e:'V厌 = Q × HRT厌 ÷ 24',
+ p:[['q','流量 Q','m³/d',20000,'进水流量'],['hrt','厌氧 HRT','h',1.5,'一般 1~2 h']],
+ o:['厌氧池容积 V厌','m³',0],f:v=>v.q*v.hrt/24,
+ d:'厌氧段用于聚磷菌释磷，需严格厌氧（DO<0.2 mg/L、无硝酸盐）。'},
+{id:86,c:4,n:'厌氧释磷量',e:'ΔP = 正磷酸盐出 − 正磷酸盐进',
+ p:[['po','厌氧出水正磷酸盐','mg/L',5.5,'厌氧段末端'],['pi','进水正磷酸盐','mg/L',2.0,'进水溶解磷']],
+ o:['释磷量 ΔP','mg/L',2],f:v=>v.po-v.pi,
+ d:'释磷越充分，好氧吸磷越彻底；差值偏小说明厌氧条件被破坏（带硝酸盐或 DO）。'},
+{id:87,c:4,n:'生物除磷量',e:'P生物 = k × BOD去除量',
+ p:[['k','除磷系数 k','—',0.007,'一般 0.005~0.01'],['bod','BOD 去除量','kg/d',3800,'进水 BOD 负荷减去出水']],
+ o:['生物除磷量 P生物','kgP/d',2],f:v=>v.k*v.bod,
+ d:'生物除磷能力受碳源限制，碳源不足时必须靠化学除磷补足。'},
+{id:88,c:4,n:'生物合成除磷量',e:'P合成 = 0.01 × BOD去除量',
+ p:[['bod','BOD 去除量','kg/d',3800,'进水 BOD 负荷减去出水']],
+ o:['合成除磷量 P合成','kgP/d',2],f:v=>0.01*v.bod,
+ d:'活性污泥同化作用带走的磷，约占 BOD 去除量的 1%。'},
+{id:89,c:4,n:'化学除磷量',e:'P化学 = TP进 − TP出 − P生物 − P合成',
+ p:[['tpi','进水 TP','kg/d',100,'进水总磷负荷'],['tpo','出水 TP','kg/d',10,'出水总磷负荷'],['pb','生物除磷 P生物','kg/d',20,'公式 87'],['ps','合成除磷 P合成','kg/d',25,'公式 88']],
+ o:['需化学去除磷量','kgP/d',2],f:v=>v.tpi-v.tpo-v.pb-v.ps,
+ d:'结果即为铝盐/铁盐投加计算的磷基数，负值说明生物除磷已足够。'},
+{id:90,c:4,n:'铝盐投加量',e:'Al投加 = (P去除 × β × 27) ÷ 31',
+ p:[['p','需去除磷量','kgP/d',45,'公式 89'],['beta','投加摩尔比 β','—',2.0,'一般 1.5~3.0，深度除磷取高值']],
+ o:['铝投加量','kgAl/d',1],f:v=>v.p*v.beta*27/31,
+ d:'27/31 为 Al 与 P 的摩尔质量比，β 越大除磷越彻底但产泥越多。'},
+{id:91,c:4,n:'铁盐投加量',e:'Fe投加 = (P去除 × β × 56) ÷ 31',
+ p:[['p','需去除磷量','kgP/d',45,'公式 89'],['beta','投加摩尔比 β','—',1.8,'一般 1.5~2.5']],
+ o:['铁投加量','kgFe/d',1],f:v=>v.p*v.beta*56/31,
+ d:'56/31 为 Fe 与 P 的摩尔质量比，注意亚铁需先氧化才有效。'},
+{id:92,c:4,n:'PAC 商品量',e:'mPAC = Al投加 ÷ 0.148',
+ p:[['al','铝投加量','kgAl/d',78.4,'公式 90']],
+ o:['PAC 商品量','kg/d',0],f:v=>v.al/0.148,
+ d:'0.148 为常见 PAC（Al₂O₃ 30%）中 Al 的质量分数，实际按出厂检验报告取值。'},
+{id:93,c:4,n:'三氯化铁商品量',e:'mFeCl₃ = Fe投加 ÷ 0.207',
+ p:[['fe','铁投加量','kgFe/d',146.3,'公式 91']],
+ o:['FeCl₃ 商品量','kg/d',0],f:v=>v.fe/0.207,
+ d:'0.207 为 FeCl₃ 中 Fe 的质量分数，液体产品还需按浓度折算体积。'},
+{id:94,c:4,n:'化学除磷产泥量',e:'ΔX化学 = 药剂投加量 × 产泥系数',
+ p:[['m','药剂（商品）投加量','kg/d',530,'公式 92 或 93 结果'],['k','产泥系数','—',0.5,'PAC 约 0.4~0.6，石灰更高']],
+ o:['化学污泥量','kg/d',0],f:v=>v.m*v.k,
+ d:'化学污泥无机成分高、难脱水，会显著增加污泥处理负担。'},
+{id:95,c:4,n:'聚磷菌厌氧释磷与好氧吸磷关系',e:'P摄取 = 1.0684 × P释放 + 1.8982',
+ p:[['pre','厌氧释磷量 P释放','mg/L',3.5,'公式 86']],
+ o:['好氧吸磷量 P摄取','mg/L',2],f:v=>1.0684*v.pre+1.8982,
+ d:'经验回归式，用于估算好氧段可吸收的磷量，吸磷量明显大于释磷量才可实现净除磷。'},
+{id:96,c:4,n:'短程硝化节省需氧量',e:'O节省 = 1.14 × Q × 氨氮去除量 ÷ 1000',
+ p:[['q','流量 Q','m³/d',20000,'进水流量'],['dn','氨氮去除量','mg/L',33,'进水减出水']],
+ o:['节省需氧量','kgO₂/d',0],f:v=>1.14*v.q*v.dn/1000,
+ d:'短程硝化（NH₄⁺→NO₂⁻）比全程硝化可省约 25% 需氧量。'},
+{id:97,c:4,n:'短程硝化节省碳源',e:'C节省 = 1.15 × Q × 亚硝态氮反硝化量 ÷ 1000',
+ p:[['q','流量 Q','m³/d',20000,'进水流量'],['dn','亚硝态氮反硝化量','mg/L',20,'经短程路径反硝化的氮量']],
+ o:['节省碳源（COD）','kgCOD/d',0],f:v=>1.15*v.q*v.dn/1000,
+ d:'亚硝酸盐反硝化路径可节省约 40% 碳源需求。'},
+{id:98,c:4,n:'亚硝态氮积累率',e:'积累率 = NO₂⁻ ÷ (NO₂⁻ + NO₃⁻) × 100%',
+ p:[['no2','NO₂⁻-N','mg/L',15,'出水亚硝酸盐氮'],['no3','NO₃⁻-N','mg/L',5,'出水硝酸盐氮']],
+ o:['积累率','%',1],f:v=>v.no2/(v.no2+v.no3)*100,
+ d:'短程硝化稳定运行时积累率 >50%，若突然下降说明硝化菌群向全程转化。'},
+{id:99,c:4,n:'厌氧氨氧化氮负荷',e:'N负荷 = Q × (氨氮 + 亚硝态氮) ÷ 1000',
+ p:[['q','流量 Q','m³/d',500,'进水流量'],['nh','氨氮','mg/L',100,'进水氨氮'],['no2','亚硝态氮','mg/L',132,'进水亚硝酸盐氮']],
+ o:['氮负荷','kgN/d',1],f:v=>v.q*(v.nh+v.no2)/1000,
+ d:'厌氧氨氧化理论上按 NH₄⁺:NO₂⁻ ≈ 1:1.32 配比，比例失衡会导致总氮去除率下降。'},
+{id:100,c:4,n:'厌氧氨氧化反应器容积',e:'V = N负荷 ÷ 容积负荷',
+ p:[['n','氮负荷','kgN/d',116,'公式 99'],['nv','容积负荷','kgN/(m³·d)',2.0,'一般 1~3，颗粒污泥可更高']],
+ o:['反应器容积 V','m³',1],f:v=>v.n/v.nv,
+ d:'厌氧氨氧化菌生长极慢，容积小但启动周期长，需配套菌种培养与保温。'}
+);
+
+FORMULAS.push(
+{id:101,c:4,n:'厌氧氨氧化进水配比',e:'NO₂⁻ 需求 = NH₄⁺ × 1.32',
+ p:[['nh','进水氨氮 NH₄⁺','mg/L',100,'待处理氨氮浓度'],['ratio','配比系数','—',1.32,'理论值 1.32，实际 1.2~1.4']],
+ o:['所需亚硝态氮 NO₂⁻','mg/L',1],f:v=>v.nh*v.ratio,
+ d:'厌氧氨氧化按 NH₄⁺:NO₂⁻ ≈ 1:1.32 反应，比例失衡会导致总氮去除率下降。'},
+{id:102,c:4,n:'同步硝化反硝化贡献',e:'N_SND = TN去除量 − N缺氧去除量 − N排泥',
+ p:[['tn','TN 去除量','kg/d',700,'进出水总氮负荷差'],['an','缺氧区反硝化去除量','kg/d',500,'按缺氧池物料平衡计算'],['ws','排泥带氮量','kg/d',50,'公式 104']],
+ o:['SND 贡献量','kgN/d',1],f:v=>v.tn-v.an-v.ws,
+ d:'同一空间同时硝化反硝化的氮量，占比高说明溶解氧控制得当、可省池容。'},
+{id:103,c:4,n:'总氮物料平衡',e:'N反硝化 = TN进 − TN出 − N排泥',
+ p:[['tni','进水 TN 负荷','kg/d',900,'进水总氮日负荷'],['tno','出水 TN 负荷','kg/d',240,'出水总氮日负荷'],['ws','排泥带氮量','kg/d',60,'公式 104']],
+ o:['需反硝化氮量','kgN/d',1],f:v=>v.tni-v.tno-v.ws,
+ d:'反硝化氮量对应所需碳源，按 2.86 kgCOD/kgNO₃-N 理论值（实际 4~5）估算。'},
+{id:104,c:4,n:'排泥带氮量',e:'N排泥 = 排泥绝干量 × MLVSS/MLSS × k',
+ p:[['m','排泥绝干量','kg/d',500,'每日排出干固体量'],['ratio','MLVSS/MLSS','—',0.7,'一般 0.6~0.8'],['k','含氮系数 k','—',0.11,'一般 0.10~0.12']],
+ o:['排泥带氮量','kgN/d',2],f:v=>v.m*v.ratio*v.k,
+ d:'细胞干重含氮约 10%~12%，是总氮物料平衡中常被忽略的一项。'},
+{id:105,c:4,n:'反硝化脱氮量校核',e:'N反硝化 = TN进 − TN出 − N排泥',
+ p:[['tni','进水 TN 负荷','kg/d',900,'进水总氮'],['tno','出水 TN 负荷','kg/d',240,'出水总氮'],['ws','排泥带氮量','kg/d',38.5,'公式 104']],
+ o:['反硝化脱氮量','kgN/d',1],f:v=>v.tni-v.tno-v.ws,
+ d:'与缺氧池容积、内回流比互相校核；差距大说明存在 SND 或氮损失未计量。'},
+{id:106,c:4,n:'总磷物料平衡',e:'P化学 = TP进 − TP出 − P排泥',
+ p:[['tpi','进水 TP 负荷','kg/d',100,'进水总磷'],['tpo','出水 TP 负荷','kg/d',10,'出水总磷'],['ps','排泥带磷量','kg/d',15,'公式 107']],
+ o:['需化学除磷量','kgP/d',1],f:v=>v.tpi-v.tpo-v.ps,
+ d:'扣除排泥带磷后即为药剂需去除的磷量，是化学除磷投加的计算依据。'},
+{id:107,c:4,n:'排泥带磷量',e:'P排泥 = Qw × Xr × k',
+ p:[['qw','剩余污泥量 Qw','m³/d',200,'每日排泥体积'],['xr','回流污泥浓度 Xr','kg/m³',8,'排泥浓度'],['k','含磷系数 k','—',0.025,'一般 0.02~0.03']],
+ o:['排泥带磷量','kgP/d',2],f:v=>v.qw*v.xr*v.k,
+ d:'污泥含磷率 2%~3%，生物除磷系统排泥是主要除磷途径。'},
+{id:108,c:4,n:'内回流泵实际流量校核',e:'Q实 = Q铭牌 × 频率比 × 效率修正',
+ p:[['qn','泵铭牌流量','m³/h',500,'额定工况流量'],['fr','频率比','—',0.8,'变频运行时 频率/50Hz'],['ef','效率修正','—',0.85,'长期运行 0.8~0.9']],
+ o:['实际流量 Q实','m³/h',0],f:v=>v.qn*v.fr*v.ef,
+ d:'变频后流量近似与频率成正比，但扬程按平方下降，需核对管路特性。'},
+{id:109,c:4,n:'二沉池固体通量',e:'G = q × MLSS',
+ p:[['q','表面负荷 q','m³/(m²·h)',1.0,'二沉池水力表面负荷'],['mlss','MLSS','kg/m³',3.5,'混合液浓度']],
+ o:['固体通量 G','kgMLSS/(m²·h)',2],f:v=>v.q*v.mlss,
+ d:'二沉池设计以固体通量为控制条件，一般限制值 4~6 kg/(m²·h)。'},
+{id:110,c:4,n:'固体通量安全系数',e:'SF = GL ÷ G',
+ p:[['gl','极限固体通量 GL','kg/(m²·h)',5.0,'污泥沉降试验确定'],['g','实际固体通量 G','kg/(m²·h)',3.5,'公式 109']],
+ o:['安全系数 SF','—',2],f:v=>v.gl/v.g,
+ d:'SF ≥ 1.3~1.5 才安全，过低时二沉池泥位上涨、跑泥风险高。'},
+{id:111,c:5,n:'自由沉淀速度（斯托克斯）',e:'v = g(ρs − ρ)d² ÷ (18μ)',
+ p:[['rhoS','颗粒密度 ρs','kg/m³',1050,'活性污泥絮体约 1010~1060'],['rho','水的密度 ρ','kg/m³',1000,'20 ℃ 约 998'],['d','颗粒粒径 d','m',0.0001,'0.1 mm，注意换算为 m'],['mu','动力黏度 μ','Pa·s',0.001,'20 ℃ 水约 0.001']],
+ o:['沉速 v','m/s',6],f:v=>9.81*(v.rhoS-v.rho)*v.d*v.d/(18*v.mu),
+ d:'只适用于层流（Re<1）球形颗粒；乘以 3600 可换算为 m/h。'},
+{id:112,c:5,n:'表面负荷与临界沉速',e:'q = v临界（设计取值）',
+ p:[['v','临界沉速 v临界','m/h',1.0,'按需要去除的最小颗粒沉速'],['q','设计表面负荷 q','m³/(m²·h)',1.0,'一般取 q = v临界']],
+ o:['校核结果','—',2],
+ f:v=>v.q,
+ j:(v)=>{const r=v.q/v.v;return r>1.05?'表面负荷高于临界沉速，该粒径颗粒无法去除':(r<0.95?'偏保守，池面积偏大':'匹配良好');},
+ d:'沉淀池表面负荷不应大于目标颗粒的沉速，否则颗粒随水带出。'},
+{id:113,c:5,n:'沉淀池颗粒去除率',e:'η = (1 − q ÷ v) × 100%',
+ p:[['q','表面负荷 q','m/h',1.0,'设计取值'],['v','颗粒沉速 v','m/h',2.0,'目标颗粒沉速']],
+ o:['去除率 η','%',1],f:v=>Math.max(0,(1-v.q/v.v)*100),
+ d:'沉速大于表面负荷的颗粒可全部去除，沉速小的仅按比例去除。'},
+{id:114,c:5,n:'沉淀池长度',e:'L = v水平 × t',
+ p:[['v','水平流速 v水平','m/s',0.01,'一般 ≤0.01~0.015 m/s'],['t','沉淀时间 t','s',5400,'即 1.5 h']],
+ o:['池长 L','m',2],f:v=>v.v*v.t,
+ d:'长宽比一般 3~5，过长易造成短流，需与导流墙配置一起考虑。'},
+{id:115,c:5,n:'沉淀池过水断面',e:'A = Q ÷ v水平',
+ p:[['q','流量 Q','m³/s',0.35,'设计流量'],['v','水平流速 v水平','m/s',0.01,'一般 ≤0.015']],
+ o:['过水断面 A','m²',2],f:v=>v.q/v.v,
+ d:'过水断面 = 池宽 × 水深，与池长共同确定池型尺寸。'},
+{id:116,c:5,n:'沉淀池有效水深',e:'h = Q × t ÷ A',
+ p:[['q','流量 Q','m³/s',0.35,'设计流量'],['t','沉淀时间 t','s',5400,'停留时间'],['a','过水断面 A','m²',35,'池宽 × 水深']],
+ o:['有效水深 h','m',2],f:v=>v.q*v.t/v.a,
+ d:'有效水深一般 2.5~4.0 m，过浅易受风浪与短流影响。'},
+{id:117,c:5,n:'沉淀池弗劳德数',e:'Fr = v² ÷ (g × R)',
+ p:[['v','水平流速 v','m/s',0.01,'池内平均水平流速'],['r','水力半径 R','m',1.0,'过水断面 ÷ 湿周']],
+ o:['弗劳德数 Fr','—',8],f:v=>v.v*v.v/(9.81*v.r),
+ d:'Fr 宜在 10⁻⁵~10⁻⁴ 量级，偏小易产生异重流，偏大则水流紊乱。'},
+{id:118,c:5,n:'沉淀池雷诺数',e:'Re = v × R ÷ ν',
+ p:[['v','水平流速 v','m/s',0.01,'池内流速'],['r','水力半径 R','m',1.0,'断面 ÷ 湿周'],['nu','运动黏度 ν','m²/s',0.000001,'20 ℃ 水约 1×10⁻⁶']],
+ o:['雷诺数 Re','—',0],f:v=>v.v*v.r/v.nu,
+ d:'Re <500 为层流，实际沉淀池多为紊流，需靠 Fr 与池型控制短流。'},
+{id:119,c:5,n:'斜管沉淀池有效投影面积',e:'A有效 = A池 × n × cosθ',
+ p:[['a','池表面积 A池','m²',50,'斜管区水平面积'],['n','投影系数 n','—',5,'斜管斜长与水平投影之比（也可视为层数）'],['th','倾角 θ','°',60,'一般 60°']],
+ o:['有效投影面积','m²',2],f:v=>v.a*v.n*Math.cos(v.th*Math.PI/180),
+ d:'斜管把沉降距离缩短为 d/cosθ，等效沉淀面积成倍增大，因此表面负荷可提高数倍。'},
+{id:120,c:5,n:'斜管沉淀池表面负荷',e:'q = Q ÷ A有效',
+ p:[['q','流量 Q','m³/h',500,'设计流量'],['a','有效投影面积','m²',125,'公式 119']],
+ o:['表面负荷 q','m³/(m²·h)',2],f:v=>v.q/v.a,
+ d:'斜管沉淀池表面负荷一般 3~8 m³/(m²·h)，远高于平流沉淀池。'},
+{id:121,c:5,n:'气浮池气固比（校核）',e:'A/S = (Qr × C × f × P) ÷ (Q × S₀)',
+ p:[['qr','回流溶气水量 Qr','m³/h',15,'加压溶气回流量'],['c','溶气常数 C','g/m³',60,'常压饱和溶气量'],['f','溶解度系数 f','—',0.7,'0.5~0.8'],['p','溶气压力 P','atm',5,'表压 3~6'],['q','进水流量 Q','m³/h',50,'处理水量'],['s0','进水悬浮物 S₀','g/m³',600,'与 mg/L 数值相同']],
+ o:['气固比 A/S','—',4],f:v=>(v.qr*v.c*v.f*v.p)/(v.q*v.s0),
+ d:'A/S 一般 0.02~0.06；悬浮物浓度越高所需 A/S 越大。'},
+{id:122,c:5,n:'气浮回流比（校核）',e:'R = Qr ÷ Q',
+ p:[['qr','回流水量 Qr','m³/h',15,'溶气回流水量'],['q','进水流量 Q','m³/h',50,'处理水量']],
+ o:['回流比 R','%',1],f:v=>v.qr/v.q*100,
+ d:'部分回流 20%~40%，回流比越大微气泡越多但能耗上升。'},
+{id:123,c:5,n:'溶气水量',e:'Qr = R × Q',
+ p:[['r','回流比 R','%',20,'按百分数输入'],['q','进水流量 Q','m³/h',50,'处理水量']],
+ o:['溶气水量 Qr','m³/h',2],f:v=>v.r/100*v.q,
+ d:'用于选择溶气泵与空压机规格，还需校核溶气罐停留时间 ≥ 1~3 min。'},
+{id:124,c:5,n:'气浮池面积（校核）',e:'A = Q ÷ q',
+ p:[['q','流量 Q','m³/h',50,'处理水量'],['qs','表面负荷 q','m³/(m²·h)',6,'一般 4~8']],
+ o:['气浮池面积 A','m²',2],f:v=>v.q/v.qs,
+ d:'还需保证分离区水平流速 < 0.02 m/s，避免絮体被打碎。'},
+{id:125,c:5,n:'气浮池有效水深（经验取值）',e:'取值 2 ~ 3 m',
+ p:[['h','设计有效水深','m',2.5,'一般取 2~3 m']],
+ o:['校核结果','—',2],f:v=>v.h,
+ j:v=>(v.h>=2&&v.h<=3)?'在常规范围内（2~3 m）':(v.h<2?'偏浅，絮体易被带出':'偏深，池容与造价增加'),
+ d:'水深含分离区 1.5~2.0 m 与集水区，过浅影响分离效果。'},
+{id:126,c:5,n:'刮渣机速度（经验取值）',e:'取值 0.5 ~ 1.0 m/min',
+ p:[['v','刮渣机速度','m/min',0.8,'一般 0.5~1.0 m/min']],
+ o:['校核结果','—',2],f:v=>v.v,
+ j:v=>(v.v>=0.5&&v.v<=1.0)?'在常规范围内（0.5~1.0 m/min）':(v.v<0.5?'过慢，浮渣停留时间长易下沉':'过快，扰动浮渣层'),
+ d:'速度过快会打破浮渣层，过慢则浮渣老化下沉。'},
+{id:127,c:5,n:'出水堰负荷',e:'q堰 = Q ÷ L堰',
+ p:[['q','流量 Q','m³/h',1250,'设计流量'],['l','堰长 L堰','m',200,'出水堰总长度']],
+ o:['堰负荷 q堰','m³/(m·h)',2],f:v=>v.q/v.l,
+ d:'二沉池堰负荷宜 ≤ 1.7 L/(s·m)（≈6.1 m³/(m·h)），超限易带出悬浮物。'},
+{id:128,c:5,n:'三角堰堰上水头',e:'H = (Q ÷ 1.4)^(1/2.5)',
+ p:[['q','单堰流量 Q','m³/s',0.01,'单个三角堰过流量']],
+ o:['堰上水头 H','m',4],f:v=>Math.pow(v.q/1.4,1/2.5),
+ d:'90° 三角堰自由出流公式，堰上水头一般 0.03~0.10 m。'},
+{id:129,c:5,n:'矩形堰堰上水头',e:'H = (Q ÷ (1.84 × b))^(1/1.5)',
+ p:[['q','流量 Q','m³/s',0.01,'过堰流量'],['b','堰宽 b','m',0.5,'矩形堰宽度']],
+ o:['堰上水头 H','m',4],f:v=>Math.pow(v.q/(1.84*v.b),1/1.5),
+ d:'矩形自由出流公式；淹没出流时需按淹没系数修正。'},
+{id:130,c:5,n:'集水槽孔口流速（经验取值）',e:'取值 0.5 ~ 1.0 m/s',
+ p:[['v','孔口流速','m/s',0.8,'一般 0.5~1.0 m/s']],
+ o:['校核结果','—',2],f:v=>v.v,
+ j:v=>(v.v>=0.5&&v.v<=1.0)?'在常规范围内（0.5~1.0 m/s）':(v.v<0.5?'过低，孔口易堵塞':'过高，水头损失大'),
+ d:'孔口流速过低易积泥堵塞，过高则集水不均。'},
+{id:131,c:5,n:'集水槽孔口面积',e:'A孔 = Q ÷ (n × v)',
+ p:[['q','流量 Q','m³/s',0.35,'总流量'],['n','孔口数量 n','个',50,'集水槽开孔总数'],['v','孔口流速 v','m/s',0.8,'一般 0.5~1.0']],
+ o:['单孔面积 A孔','m²',5],f:v=>v.q/(v.n*v.v),
+ d:'换算为直径后按整孔布置，需校核孔口在槽壁上均匀分布。'},
+{id:132,c:5,n:'排泥管流速（经验取值）',e:'取值 0.8 ~ 1.2 m/s',
+ p:[['v','排泥管流速','m/s',1.0,'一般 0.8~1.2 m/s']],
+ o:['校核结果','—',2],f:v=>v.v,
+ j:v=>(v.v>=0.8&&v.v<=1.2)?'在常规范围内（0.8~1.2 m/s）':(v.v<0.8?'过低，污泥易沉积堵塞':'过高，水头损失与磨损增大'),
+ d:'排泥管流速不足是排泥管堵塞最常见原因。'},
+{id:133,c:5,n:'沉淀池放空时间',e:'t = V ÷ (A管 × v管)',
+ p:[['vol','池容积 V','m³',2000,'需放空的池容'],['a','放空管面积 A管','m²',0.05,'按管径计算'],['v','管内流速 v管','m/s',2.0,'重力放空约 1~3']],
+ o:['放空时间 t','s',0,'再 ÷3600 得小时'],
+ f:v=>v.vol/(v.a*v.v),
+ d:'检修放空时间一般控制在 6~12 h，过长需设放空泵。'},
+{id:134,c:5,n:'沉淀池池底坡度（经验取值）',e:'取值 0.5% ~ 1%',
+ p:[['i','池底坡度','%',0.8,'一般 0.5%~1%']],
+ o:['校核结果','%',2],f:v=>v.i,
+ j:v=>(v.i>=0.5&&v.i<=1)?'在常规范围内（0.5%~1%）':(v.i<0.5?'偏小，污泥不易滑入泥斗':'偏大，池深与土建费用增加'),
+ d:'平底加刮泥机时坡度可更小，但排泥不畅会形成积泥死角。'},
+{id:135,c:5,n:'沉淀池污泥斗倾角（经验取值）',e:'不小于 55°',
+ p:[['a','污泥斗倾角','°',60,'一般 ≥55°']],
+ o:['校核结果','°',1],f:v=>v.a,
+ j:v=>v.a>=55?'满足要求（≥55°）':'小于 55°，污泥易滞留结拱，需加大倾角',
+ d:'倾角根据污泥性质确定，黏性大的化学污泥宜取 60° 以上。'},
+{id:136,c:5,n:'沉淀池超高（经验取值）',e:'取值 0.3 ~ 0.5 m',
+ p:[['h','超高','m',0.4,'一般 0.3~0.5 m']],
+ o:['校核结果','m',2],f:v=>v.h,
+ j:v=>(v.h>=0.3&&v.h<=0.5)?'在常规范围内（0.3~0.5 m）':'超出常规范围，需复核风浪与堰上水头',
+ d:'超高用于容纳风浪爬高与水面波动，与池型、是否加盖有关。'},
+{id:137,c:5,n:'沉淀池缓冲层高度（经验取值）',e:'取值 0.3 ~ 0.5 m',
+ p:[['h','缓冲层高度','m',0.4,'一般 0.3~0.5 m']],
+ o:['校核结果','m',2],f:v=>v.h,
+ j:v=>(v.h>=0.3&&v.h<=0.5)?'在常规范围内（0.3~0.5 m）':'超出常规范围，需复核泥位控制',
+ d:'缓冲层隔开沉淀区与污泥区，防止污泥上浮影响出水。'},
+{id:138,c:5,n:'沉淀池有效容积',e:'V = A × h',
+ p:[['a','池面积 A','m²',700,'沉淀池水面面积'],['h','有效水深 h','m',3.0,'不含超高与泥斗']],
+ o:['有效容积 V','m³',0],f:v=>v.a*v.h,
+ d:'容积与流量共同决定停留时间，是校核沉淀效果的直接依据。'},
+{id:139,c:5,n:'沉淀池水力停留时间（校核）',e:'t = V ÷ Q',
+ p:[['vol','有效容积 V','m³',2100,'公式 138'],['q','流量 Q','m³/h',1250,'设计流量']],
+ o:['停留时间 t','h',2],f:v=>v.vol/v.q,
+ d:'初沉池 1.5~2.0 h；二沉池一般 1.5~2.5 h，含泥斗容积时可更长。'},
+{id:140,c:5,n:'沉淀池固体负荷（校核）',e:'G = q × MLSS',
+ p:[['q','表面负荷 q','m³/(m²·h)',1.0,'水力表面负荷'],['mlss','MLSS','kg/m³',3.5,'混合液浓度']],
+ o:['固体负荷 G','kg/(m²·h)',2],f:v=>v.q*v.mlss,
+ d:'二沉池固体负荷是控制性指标，需用污泥沉降试验校核极限通量。'},
+{id:141,c:6,n:'厌氧容积负荷',e:'Nv = Q × COD ÷ V',
+ p:[['q','流量 Q','m³/d',500,'进水流量'],['cod','进水 COD','kg/m³',8,'即 8000 mg/L'],['vol','反应器容积 V','m³',400,'有效容积']],
+ o:['容积负荷 Nv','kgCOD/(m³·d)',2],f:v=>v.q*v.cod/v.vol,
+ d:'UASB 6~8、IC 15~35 kgCOD/(m³·d)，超过设计值易酸化。'},
+{id:142,c:6,n:'厌氧上升流速',e:'v = Q ÷ A',
+ p:[['q','流量 Q','m³/d',500,'进水流量'],['a','反应器截面积 A','m²',26,'空塔截面积']],
+ o:['上升流速 v','m/h',2],f:v=>v.q/24/v.a,
+ d:'UASB 一般 0.5~1.5 m/h，EGSB 6~12 m/h；过高会冲出颗粒污泥。'},
+{id:143,c:6,n:'厌氧反应器高度',e:'H = V ÷ A',
+ p:[['vol','容积 V','m³',400,'有效容积'],['a','截面积 A','m²',26,'反应器截面积']],
+ o:['反应器高度 H','m',2],f:v=>v.vol/v.a,
+ d:'UASB 一般 4~8 m，IC 可达 20~25 m，高径比影响传质与占地。'},
+{id:144,c:6,n:'UASB 容积负荷（经验取值）',e:'一般 6 ~ 8 kgCOD/(m³·d)',
+ p:[['nv','设计容积负荷','kgCOD/(m³·d)',7,'中温 UASB 一般 6~8']],
+ o:['校核结果','kgCOD/(m³·d)',2],f:v=>v.nv,
+ j:v=>(v.nv>=6&&v.nv<=8)?'在常规范围内（6~8）':(v.nv<6?'偏保守，池容偏大':'偏高，需强化三相分离与碱度控制'),
+ d:'负荷取值与废水可生化性、颗粒污泥状态和温度密切相关。'},
+{id:145,c:6,n:'UASB 上升流速（经验取值）',e:'一般 0.5 ~ 1.5 m/h',
+ p:[['v','设计上升流速','m/h',1.0,'一般 0.5~1.5 m/h']],
+ o:['校核结果','m/h',2],f:v=>v.v,
+ j:v=>(v.v>=0.5&&v.v<=1.5)?'在常规范围内（0.5~1.5 m/h）':(v.v<0.5?'过低，传质差易短流':'过高，颗粒污泥易流失'),
+ d:'上升流速需与三相分离器设计匹配，否则污泥流失导致启动失败。'},
+{id:146,c:6,n:'IC 反应器容积负荷（经验取值）',e:'一般 15 ~ 35 kgCOD/(m³·d)',
+ p:[['nv','设计容积负荷','kgCOD/(m³·d)',20,'IC 一般 15~35']],
+ o:['校核结果','kgCOD/(m³·d)',1],f:v=>v.nv,
+ j:v=>(v.nv>=15&&v.nv<=35)?'在常规范围内（15~35）':(v.nv<15?'偏保守，未发挥 IC 优势':'偏高，需校核内循环与出水 SS'),
+ d:'IC 依靠内循环实现高负荷，负荷上限受进水 SS 与钙化结垢限制。'},
+{id:147,c:6,n:'IC 内循环流量',e:'Q内 = Q × r内',
+ p:[['q','进水流量 Q','m³/h',20.8,'进水流量'],['r','内循环倍数 r内','—',4,'一般 3~6']],
+ o:['内循环流量 Q内','m³/h',1],f:v=>v.q*v.r,
+ d:'内循环由沼气提升产生，倍数高则传质好，但上升流速与分离器负荷随之上升。'},
+{id:148,c:6,n:'EGSB 上升流速（经验取值）',e:'一般 6 ~ 12 m/h',
+ p:[['v','设计上升流速','m/h',8,'一般 6~12 m/h']],
+ o:['校核结果','m/h',1],f:v=>v.v,
+ j:v=>(v.v>=6&&v.v<=12)?'在常规范围内（6~12 m/h）':(v.v<6?'偏低，颗粒床膨胀不足':'偏高，颗粒污泥易被冲出'),
+ d:'EGSB 靠高上升流速使颗粒床膨胀，需配套高效三相分离器。'},
+{id:149,c:6,n:'厌氧产气量',e:'V沼气 = 0.35 × COD去除量 ÷ 0.65',
+ p:[['cod','COD 去除量','kg/d',3500,'进水减出水 COD 负荷'],['k','产甲烷系数','m³/kgCOD',0.35,'理论 0.35'],['ch4','甲烷体积分数','—',0.65,'一般 0.6~0.7']],
+ o:['沼气产量 V沼气','m³/d',0],f:v=>v.k*v.cod/v.ch4,
+ d:'0.35 m³CH₄/kgCOD 为理论产甲烷率，实际按 80%~90% 折算。'},
+{id:150,c:6,n:'理论产甲烷量',e:'V甲烷 = 0.35 × COD去除量',
+ p:[['cod','COD 去除量','kg/d',3500,'实际去除的 COD 负荷']],
+ o:['甲烷产量 V甲烷','m³/d',0],f:v=>0.35*v.cod,
+ d:'理论值上限；硫酸盐还原菌竞争会显著降低实际甲烷产量。'}
+);
+
+FORMULAS.push(
+{id:151,c:6,n:'实际产气量',e:'V实际 = V理论 × η',
+ p:[['vt','理论产气量','m³/d',1885,'公式 149 或 150'],['eta','产气率 η','—',0.85,'实践 0.8~0.9']],
+ o:['实际产气量','m³/d',0],f:v=>v.vt*v.eta,
+ d:'理论值扣除溶解损失、硫酸盐还原竞争与漏气后的可回收量。'},
+{id:152,c:6,n:'沼气热值（经验取值）',e:'一般 5000 ~ 6000 kcal/m³',
+ p:[['hv','沼气热值','kcal/m³',5500,'含甲烷 60%~70% 时约 5000~6000']],
+ o:['校核结果','kcal/m³',0],f:v=>v.hv,
+ j:v=>(v.hv>=5000&&v.hv<=6000)?'在常规范围内（5000~6000 kcal/m³）':(v.hv<5000?'偏低，可能 CO₂ 或空气混入':'偏高，需复核甲烷含量'),
+ d:'热值主要由甲烷含量决定，约 8500 kcal/m³ CH₄ × 甲烷体积分数。'},
+{id:153,c:6,n:'沼气发电量',e:'E = V沼气 × 热值 × 发电效率 ÷ 860',
+ p:[['vg','沼气量','m³/d',1602,'实际产气量'],['hv','热值','kcal/m³',5500,'公式 152'],['eta','发电效率','—',0.35,'内燃机 0.3~0.4']],
+ o:['发电量 E','kWh/d',0],f:v=>v.vg*v.hv*v.eta/860,
+ d:'860 kcal = 1 kWh，是沼气发电效益测算的标准换算。'},
+{id:154,c:6,n:'厌氧反应器加热量',e:'Q加 = Q泥 × c × ΔT + Q散',
+ p:[['q','污泥量 Q泥','m³/d',500,'进泥量'],['c','比热 c','kJ/(kg·℃)',4.18,'水为 4.18'],['dt','温升 ΔT','℃',15,'需加热的温差'],['qs','散热损失 Q散','MJ/d',500,'公式 155']],
+ o:['加热量 Q加','MJ/d',0],f:v=>v.q*1000*v.c*v.dt/1000+v.qs,
+ d:'中温消化需维持 33~35 ℃，加热量直接决定沼气自用比例。'},
+{id:155,c:6,n:'厌氧反应器散热损失',e:'Q散 = K × A × ΔT',
+ p:[['k','传热系数 K','W/(m²·℃)',2,'保温后 0.5~3'],['a','散热面积 A','m²',200,'池体外表面积'],['dt','内外温差 ΔT','℃',15,'池温减环境温度']],
+ o:['散热损失 Q散','W',0,'÷1000 为 kW，×86.4 换算 MJ/d'],
+ f:v=>v.k*v.a*v.dt,
+ d:'散热面积按池体外表面计，保温层破损处散热可成倍增加。'},
+{id:156,c:6,n:'厌氧反应器保温层厚度',e:'δ = λ ÷ K',
+ p:[['lam','导热系数 λ','W/(m·℃)',0.04,'聚氨酯 0.02~0.03，岩棉 0.04'],['k','传热系数 K','W/(m²·℃)',2,'目标保温性能']],
+ o:['保温层厚度 δ','m',3],f:v=>v.lam/v.k,
+ d:'结果乘以 1000 得毫米；实际还需考虑结构固定与防潮层。'},
+{id:157,c:6,n:'厌氧反应器搅拌功率（校核）',e:'P = V × w',
+ p:[['vol','有效容积 V','m³',400,'反应器容积'],['w','单位搅拌功率 w','W/m³',8,'厌氧一般 5~10']],
+ o:['搅拌功率 P','W',0,'÷1000 为 kW'],
+ f:v=>v.vol*v.w,
+ d:'厌氧搅拌不宜过强，避免破坏颗粒污泥与絮体结构。'},
+{id:158,c:6,n:'三相分离器沉淀区表面负荷（经验取值）',e:'一般不超过 1.0 m/h',
+ p:[['q','沉淀区表面负荷','m/h',0.8,'一般 ≤1.0 m/h']],
+ o:['校核结果','m/h',2],f:v=>v.q,
+ j:v=>v.q<=1.0?'满足要求（≤1.0 m/h）':'超过 1.0 m/h，污泥易随水流失',
+ d:'表面负荷过高是 UASB 启动期污泥流失的主要原因。'},
+{id:159,c:6,n:'三相分离器回流缝宽度（经验取值）',e:'一般 0.3 ~ 0.5 m',
+ p:[['b','回流缝宽度','m',0.4,'一般 0.3~0.5 m']],
+ o:['校核结果','m',2],f:v=>v.b,
+ j:v=>(v.b>=0.3&&v.b<=0.5)?'在常规范围内（0.3~0.5 m）':(v.b<0.3?'过窄，污泥回流不畅':'过宽，气室密封性变差'),
+ d:'回流缝需保证污泥顺畅回落气室，同时防止沼气窜入沉淀区。'},
+{id:160,c:6,n:'厌氧颗粒污泥接种量',e:'接种量 = V × 接种比例',
+ p:[['vol','反应器容积 V','m³',400,'有效容积'],['r','接种比例','%',20,'一般 10%~30%，按百分数输入']],
+ o:['接种污泥量','m³',1],f:v=>v.vol*v.r/100,
+ d:'接种量不足启动周期长；接种污泥 VSS/TSS 宜 >0.7 且有颗粒结构。'},
+{id:161,c:6,n:'厌氧启动负荷提升',e:'下次负荷 = 当前负荷 × (1 + 提升幅度)',
+ p:[['nv','当前容积负荷','kgCOD/(m³·d)',2,'当前稳定运行负荷'],['r','提升幅度','%',20,'每次 20%，按百分数输入']],
+ o:['下次负荷','kgCOD/(m³·d)',2],f:v=>v.nv*(1+v.r/100),
+ d:'每次提升后需稳定 5~7 天，出水 VFA 升高则退回上一负荷。'},
+{id:162,c:6,n:'VFA/ALK 比值',e:'VFA/ALK = VFA ÷ ALK',
+ p:[['vfa','挥发性脂肪酸 VFA','mg/L',300,'以乙酸计'],['alk','碱度 ALK','mg/L',2000,'以 CaCO₃ 计']],
+ o:['VFA/ALK','—',3],f:v=>v.vfa/v.alk,
+ d:'宜 <0.3；>0.4 提示酸化趋势，>0.5 需立即减少进料并加碱。'},
+{id:163,c:6,n:'厌氧 ORP 控制（经验范围）',e:'控制 -200 ~ -350 mV',
+ p:[['orp','实测 ORP','mV',-250,'厌氧段氧化还原电位']],
+ o:['校核结果','mV',0],f:v=>v.orp,
+ j:v=>(v.orp<=-200&&v.orp>=-350)?'在产甲烷适宜区间（-200~-350 mV）':(v.orp>-200?'偏高，产酸菌占优、易酸化':'过低，需复核测定与硫化物影响'),
+ d:'ORP 是厌氧环境最灵敏的在线指标，比 VFA 出现更早。'},
+{id:164,c:6,n:'厌氧 pH 控制（经验范围）',e:'控制 6.8 ~ 7.2',
+ p:[['ph','实测 pH','—',7.0,'厌氧段 pH']],
+ o:['校核结果','—',2],f:v=>v.ph,
+ j:v=>(v.ph>=6.8&&v.ph<=7.2)?'在适宜区间（6.8~7.2）':(v.ph<6.8?'偏低，产甲烷菌受抑制，需加碱':'偏高，游离氨抑制风险上升'),
+ d:'pH 低于 6.5 时产甲烷菌活性急剧下降，且恢复缓慢。'},
+{id:165,c:6,n:'硫酸盐还原消耗 COD',e:'消耗 COD = SO₄²⁻ × 系数',
+ p:[['so4','SO₄²⁻ 浓度','mg/L',1200,'进水硫酸盐'],['k','消耗系数','gCOD/gSO₄²⁻',0.7,'理论 0.67，实际 0.67~1.0']],
+ o:['被消耗的 COD','mg/L',0],f:v=>v.so4*v.k,
+ d:'硫酸盐还原菌与产甲烷菌竞争底物，高硫酸盐废水产气量显著降低。'},
+{id:166,c:7,n:'污泥含水率与体积关系',e:'V₁/V₂ = (1 − P₂) ÷ (1 − P₁)',
+ p:[['p1','初始含水率 P₁','小数',0.99,'如 99% 输入 0.99'],['p2','目标含水率 P₂','小数',0.80,'如 80% 输入 0.80']],
+ o:['体积缩小倍数 V₁/V₂','倍',2],f:v=>(1-v.p2)/(1-v.p1),
+ d:'含水率从 99% 降到 80%，体积缩小为 1/20，这是污泥浓缩脱水的核心价值。'},
+{id:167,c:7,n:'泥饼产量',e:'m泥饼 = 绝干泥量 ÷ (1 − 含水率)',
+ p:[['ds','绝干泥量','t/d',10,'干固体量'],['p','泥饼含水率','小数',0.80,'板框 60%~65%，离心 75%~80%']],
+ o:['泥饼产量','t/d',2],f:v=>v.ds/(1-v.p),
+ d:'决定外运车辆与处置费用，含水率每降 1%，泥饼量明显减少。'},
+{id:168,c:7,n:'污泥浓缩池固体负荷',e:'G = Q × X ÷ A',
+ p:[['q','进泥量 Q','m³/d',500,'浓缩池进泥量'],['x','进泥浓度 X','kg/m³',8,'即 8000 mg/L'],['a','浓缩池面积 A','m²',200,'水面面积']],
+ o:['固体负荷 G','kg/(m²·d)',2],f:v=>v.q*v.x/v.a,
+ d:'重力浓缩一般 ≤30 kg/(m²·d)，超过则浓缩效果差、上清液浑浊。'},
+{id:169,c:7,n:'浓缩池水力停留时间',e:'t = V ÷ Q',
+ p:[['vol','有效容积 V','m³',300,'浓缩池有效容积'],['q','进泥量 Q','m³/d',500,'进泥流量']],
+ o:['停留时间 t','d',2,'×24 得小时'],
+ f:v=>v.vol/v.q,
+ d:'重力浓缩一般 12~24 h，过短浓缩不实、过长易厌氧上浮。'},
+{id:170,c:7,n:'污泥脱水机处理能力',e:'Q泥 = Q进 × X进 ÷ X出',
+ p:[['q','进泥流量 Q进','m³/h',100,'脱水机进料'],['xi','进泥含固率 X进','%',2,'按体积百分数'],['xo','出泥含固率 X出','%',20,'泥饼含固率']],
+ o:['泥饼产量 Q泥','m³/h',2],f:v=>v.q*v.xi/v.xo,
+ d:'按干固体守恒换算，用于校核脱水机与输送设备能力。'},
+{id:171,c:7,n:'脱水机运行台时',e:'t = 日绝干泥量 ÷ 单机处理能力',
+ p:[['ds','日绝干泥量','t/d',10,'每日干固体量'],['cap','单机处理能力','t/h',2,'按干固体计的处理能力']],
+ o:['运行台时 t','h/d',1],f:v=>v.ds/v.cap,
+ d:'一般配置 1 用 1 备，台时过长需增配设备或提高处理能力。'},
+{id:172,c:7,n:'PAM 单耗',e:'mPAM = 日 PAM 用量 ÷ 日绝干泥量',
+ p:[['m','日 PAM 用量','kg/d',40,'干粉或折算纯量'],['ds','日绝干泥量','t/d',10,'干固体量']],
+ o:['PAM 单耗','kg/tDS',1],f:v=>v.m/v.ds,
+ d:'离心脱水一般 2~5 kg/tDS，带式 3~6 kg/tDS，超标先查配比与混合效果。'},
+{id:173,c:7,n:'PAM 配制浓度（经验取值）',e:'配制浓度 0.1%~0.2%',
+ p:[['vol','配制水量','m³',1,'配液罐体积'],['c','配制浓度','%',0.1,'一般 0.1%~0.2%，按百分数输入']],
+ o:['PAM 干粉用量','kg',2],f:v=>v.vol*1000*v.c/100,
+ d:'浓度过高难溶解易结块，过低则投加体积大、稀释过度。'},
+{id:174,c:7,n:'PAM 溶液投加量',e:'Q_PAM = mPAM × 绝干泥量 ÷ 浓度',
+ p:[['m','PAM 单耗','kg/tDS',4,'公式 172'],['ds','绝干泥量','t',10,'每日干固体'],['c','溶液浓度','小数',0.001,'0.1% 输入 0.001']],
+ o:['PAM 溶液量','m³/d',2,'即 1000 L 折算'],
+ f:v=>v.m*v.ds/v.c/1000,
+ d:'结果单位为吨（m³），用于校核配液罐容积与加药泵流量。'},
+{id:175,c:7,n:'污泥比阻',e:'r = 2ΔP × A² ÷ (μ × w × V)',
+ p:[['dp','过滤压差 ΔP','Pa',50000,'0.05 MPa = 50000 Pa'],['a','过滤面积 A','m²',0.001,'布氏漏斗面积'],['mu','滤液黏度 μ','Pa·s',0.001,'20 ℃ 水'],['w','单位体积滤液泥重 w','kg/m³',0.02,'由含固率计算'],['vv','滤液体积 V','m³',0.0001,'测定时段滤液量']],
+ o:['比阻 r','m/kg',3],f:v=>2*v.dp*v.a*v.a/(v.mu*v.w*v.vv),
+ d:'r < 4×10¹² 易过滤，>10¹³ 需调理；比阻是判断调理效果的定量指标。'},
+{id:176,c:7,n:'厌氧消化产气量',e:'V = k × VSS去除量',
+ p:[['vss','VSS 去除量','kg/d',5000,'进出消化池挥发性固体差'],['k','产气系数','m³/kgVSS',0.9,'一般 0.8~1.0']],
+ o:['产气量 V','m³/d',0],f:v=>v.k*v.vss,
+ d:'中温消化每去除 1 kgVSS 约产 1 m³ 沼气。'},
+{id:177,c:7,n:'VSS 去除率',e:'ηVSS = (VSS进 − VSS出) ÷ VSS进 × 100%',
+ p:[['i','进泥 VSS/TSS','%',60,'按百分数输入'],['o','出泥 VSS/TSS','%',30,'按百分数输入']],
+ o:['VSS 去除率 ηVSS','%',1],f:v=>(v.i-v.o)/v.i*100,
+ d:'中温消化一般 40%~50%，低于 30% 需查温度、搅拌与停留时间。'},
+{id:178,c:7,n:'厌氧消化池容积',e:'V = Q泥 × HRT',
+ p:[['q','进泥量 Q泥','m³/d',200,'每日进泥量'],['hrt','停留时间 HRT','d',25,'中温消化 20~30 d']],
+ o:['消化池容积 V','m³',0],f:v=>v.q*v.hrt,
+ d:'停留时间过短会导致 VSS 去除率与产气量下降，且易酸化。'},
+{id:179,c:7,n:'厌氧消化池加热量',e:'Q加 = Q泥 × c × ΔT + Q散',
+ p:[['q','进泥量 Q泥','m³/d',200,'每日进泥量'],['c','比热 c','kJ/(kg·℃)',4.18,'水为 4.18'],['dt','温升 ΔT','℃',10,'需加热温差'],['qs','散热损失 Q散','MJ/d',1000,'公式 155 换算']],
+ o:['加热量 Q加','MJ/d',0],f:v=>v.q*1000*v.c*v.dt/1000+v.qs,
+ d:'加热量通常约占消化产气量的 20%~40%，是能量平衡的关键项。'},
+{id:180,c:7,n:'厌氧消化池搅拌功率（校核）',e:'P = V × w',
+ p:[['vol','池容 V','m³',5000,'消化池有效容积'],['w','单位搅拌功率 w','W/m³',6,'一般 5~8 W/m³']],
+ o:['搅拌功率 P','W',0,'÷1000 为 kW'],
+ f:v=>v.vol*v.w,
+ d:'搅拌不足形成死区、浮渣结壳；过强则破坏絮体、影响产气。'},
+{id:181,c:7,n:'沼气产量（产气率法）',e:'V沼气 = 产气率 × VSS去除量',
+ p:[['k','产气率','m³/kgVSS',0.9,'一般 0.8~1.0'],['vss','VSS 去除量','kg/d',5000,'挥发性固体去除量']],
+ o:['沼气产量','m³/d',0],f:v=>v.k*v.vss,
+ d:'与公式 176 等价，用于按产气率指标快速估算。'},
+{id:182,c:7,n:'污泥好氧堆肥碳氮比（经验范围）',e:'C/N 宜 25 ~ 35',
+ p:[['cn','堆肥物料 C/N','—',30,'适宜 25~35']],
+ o:['校核结果','—',1],f:v=>v.cn,
+ j:v=>(v.cn>=25&&v.cn<=35)?'在适宜范围（25~35）':(v.cn<25?'偏低，氮素易以氨挥发损失':'偏高，微生物氮源不足、堆肥周期延长'),
+ d:'C/N 过高发酵慢，过低则氮损失大且有异味。'},
+{id:183,c:7,n:'堆肥辅料添加量',e:'m辅 = m主 × (C/N目标 − C/N主) ÷ (C/N辅 − C/N目标)',
+ p:[['mm','主料干重','kg',100,'待堆肥主料干基'],['cnm','主料 C/N','—',20,'主料碳氮比'],['cnf','辅料 C/N','—',80,'秸秆、木屑等'],['cnt','目标 C/N','—',30,'一般 25~35']],
+ o:['辅料添加量（干基）','kg',2],f:v=>v.mm*(v.cnt-v.cnm)/(v.cnf-v.cnt),
+ d:'按 C/N 加权平衡计算，实际还需按含水率与孔隙度二次调整。'},
+{id:184,c:7,n:'堆肥通风量',e:'Q风 = 堆体体积 × 通风强度',
+ p:[['vol','堆体体积','m³',100,'堆体有效体积'],['k','通风强度','m³/(min·m³)',0.1,'一般 0.05~0.2']],
+ o:['通风量','m³/min',1],f:v=>v.vol*v.k,
+ d:'通风兼供氧、控温与除湿，强度过高会带走热量、降低堆体温度。'},
+{id:185,c:7,n:'污泥焚烧自持临界含水率（经验取值）',e:'一般 55% ~ 60%',
+ p:[['p','入炉污泥含水率','%',58,'按百分数输入']],
+ o:['校核结果','%',1],f:v=>v.p,
+ j:v=>(v.p>=55&&v.p<=60)?'在自持燃烧临界区间（55%~60%）':(v.p>60?'偏高，需辅助燃料':'偏低，需更多干化能耗'),
+ d:'含水率高于临界值必须补充辅助燃料，是焚烧经济性的分界线。'},
+{id:186,c:8,n:'滤池滤速',e:'v = Q ÷ A',
+ p:[['q','流量 Q','m³/h',500,'过滤流量'],['a','滤池面积 A','m²',50,'滤池总面积']],
+ o:['滤速 v','m/h',2],f:v=>v.q/v.a,
+ d:'普通快滤池 8~10 m/h，V 型滤池 8~12 m/h，深床滤池可更高。'},
+{id:187,c:8,n:'滤池反冲洗强度',e:'q冲 = Q冲 ÷ A',
+ p:[['q','反冲洗流量 Q冲','m³/h',500,'单格反冲洗流量'],['a','滤池面积 A','m²',50,'单格过滤面积']],
+ o:['反冲强度 q冲','m³/(m²·h)',2,'÷3.6 得 L/(s·m²)'],
+ f:v=>v.q/v.a,
+ d:'水冲强度一般 10~15 L/(s·m²)，气水联合冲洗时可降低水冲强度。'},
+{id:188,c:8,n:'滤池反冲洗水量',e:'V冲 = q冲 × A × t冲 ÷ 1000',
+ p:[['q','反冲强度 q冲','L/(s·m²)',12,'一般 10~15'],['a','滤池面积 A','m²',50,'单格面积'],['t','反冲时间 t冲','s',600,'10 min']],
+ o:['反冲洗水量 V冲','m³',0],f:v=>v.q*v.a*v.t/1000,
+ d:'反冲水量一般占产水量的 2%~5%，是自用水率的主要构成。'},
+{id:189,c:8,n:'活性炭空床接触时间 EBCT',e:'EBCT = V炭 ÷ Q',
+ p:[['v','炭层体积 V炭','m³',20,'活性炭装填体积'],['q','流量 Q','m³/h',60,'过滤流量']],
+ o:['EBCT','h',3,'×60 得分钟'],
+ f:v=>v.v/v.q,
+ d:'EBCT 一般 10~30 min，时间越长吸附越充分但池容与投资增加。'},
+{id:190,c:8,n:'活性炭吸附容量',e:'q = W吸附 ÷ m炭',
+ p:[['w','吸附有机物量','kg',50,'累计吸附的有机物质量'],['m','活性炭量','kg',500,'炭层总质量']],
+ o:['吸附容量 q','kg/kg',3],f:v=>v.w/v.m,
+ d:'实际吸附容量通常为 0.05~0.2 kg/kg，与有机物性质、竞争吸附有关。'},
+{id:191,c:8,n:'活性炭更换周期',e:'T = m炭 × q ÷ (Q × ΔC)',
+ p:[['m','活性炭量','kg',500,'炭层总质量'],['q','吸附容量','kg/kg',0.1,'公式 190'],['qq','流量 Q','m³/h',60,'过滤流量'],['dc','浓度差 ΔC','kg/m³',0.01,'即 10 mg/L 的去除量']],
+ o:['更换周期 T','h',0,'÷24 得天'],
+ f:v=>v.m*v.q/(v.qq*v.dc),
+ d:'理论穿透时间，实际按出水指标上升趋势提前 20%~30% 更换。'},
+{id:192,c:8,n:'臭氧投加量',e:'mO₃ = Q × ΔCOD × 比值 ÷ 1000',
+ p:[['q','流量 Q','m³/h',100,'处理水量'],['dc','ΔCOD','mg/L',30,'需去除的 COD'],['r','O₃/COD 比值','—',1.5,'一般 0.5~2.0']],
+ o:['臭氧投加量','kg/h',3],f:v=>v.q*v.dc*v.r/1000,
+ d:'臭氧主要用于脱色、难降解有机物开环，投加比过高不经济。'},
+{id:193,c:8,n:'臭氧接触池容积',e:'V = Q × t',
+ p:[['q','流量 Q','m³/h',100,'处理水量'],['t','接触时间 t','h',0.25,'一般 10~20 min']],
+ o:['接触池容积 V','m³',2],f:v=>v.q*v.t,
+ d:'接触池需分格并配曝气或射流投加，保证臭氧传质效率。'},
+{id:194,c:8,n:'芬顿 H₂O₂ 投加量',e:'mH₂O₂ = ΔCOD × 2.1 × 倍数',
+ p:[['dc','ΔCOD','mg/L',100,'需去除的 COD'],['f','投加倍数','—',2,'一般 1.5~3.0']],
+ o:['H₂O₂（纯量）投加浓度','mg/L',1],f:v=>v.dc*2.1*v.f,
+ d:'2.1 为 H₂O₂ 与 O₂ 的当量比；商品双氧水约 27.5%，需再折算。'},
+{id:195,c:8,n:'芬顿 Fe²⁺ 投加量',e:'mFe²⁺ = mH₂O₂ ÷ 比值',
+ p:[['m','H₂O₂ 投加浓度','mg/L',420,'公式 194'],['r','H₂O₂/Fe²⁺ 摩尔比','—',10,'一般 5~20']],
+ o:['Fe²⁺ 投加浓度','mg/L',1],f:v=>v.m/v.r,
+ d:'比值过高氧化效率低，过低则 Fe²⁺ 浪费并增加产泥。'},
+{id:196,c:8,n:'芬顿产泥量',e:'m泥 = Fe²⁺投加量 × 2.5',
+ p:[['fe','Fe²⁺ 投加浓度','mg/L',42,'公式 195']],
+ o:['产泥浓度','mg/L',1],f:v=>v.fe*2.5,
+ d:'2.5 为铁泥（Fe(OH)₃）折算系数；芬顿铁泥量大是其主要缺点。'},
+{id:197,c:8,n:'反渗透回收率',e:'R = 产水量 ÷ 进水量 × 100%',
+ p:[['qp','产水量','m³/h',75,'透过液量'],['qf','进水量','m³/h',100,'进膜水量']],
+ o:['回收率 R','%',1],f:v=>v.qp/v.qf*100,
+ d:'单段 RO 一般 50%~75%，回收率过高易结垢、膜通量下降。'},
+{id:198,c:8,n:'反渗透浓水产量',e:'Q浓 = Q进 × (1 − R)',
+ p:[['q','进水量 Q进','m³/h',100,'进膜水量'],['r','回收率 R','%',75,'按百分数输入']],
+ o:['浓水量 Q浓','m³/h',2],f:v=>v.q*(1-v.r/100),
+ d:'浓水需配套处置途径，排放比例直接影响零排放工程投资。'},
+{id:199,c:8,n:'紫外消毒剂量',e:'D = I × t',
+ p:[['i','紫外强度 I','mW/cm²',30,'灯管有效辐射强度'],['t','照射时间 t','s',1,'水在反应器内停留时间']],
+ o:['紫外剂量 D','mJ/cm²',0],f:v=>v.i*v.t,
+ d:'一级 A 标准一般 ≥15~20 mJ/cm²，再生水要求 30~40 mJ/cm²，需扣除灯管老化。'},
+{id:200,c:8,n:'次氯酸钠投加量',e:'m = Q × 目标余氯 ÷ 有效氯含量',
+ p:[['q','流量 Q','m³/h',500,'处理水量'],['c','目标余氯','mg/L',0.5,'出厂余氯'],['e','有效氯含量','小数',0.10,'商品次氯酸钠 8%~12%，按小数输入']],
+ o:['次氯酸钠商品量','g/h',0,'÷1000 为 kg/h'],
+ f:v=>v.q*v.c/v.e,
+ d:'实际投加量还需计入需氯量（与氨氮反应），按小试确定的投加率取值。'}
+);
+
+</script>
+<script>
+'use strict';
+const CATS = [
+  {id:1, n:'水量与水质基础', r:'1–20'},
+  {id:2, n:'预处理构筑物',   r:'21–40'},
+  {id:3, n:'活性污泥法',     r:'41–80'},
+  {id:4, n:'脱氮除磷',       r:'81–110'},
+  {id:5, n:'沉淀与固液分离', r:'111–140'},
+  {id:6, n:'厌氧处理',       r:'141–165'},
+  {id:7, n:'污泥处理',       r:'166–185'},
+  {id:8, n:'深度处理与消毒', r:'186–200'}
+];
+const state = { cat: 0, q: '' };
+const OKP = /满足|在.{0,10}(范围|区间)|良好|匹配|适宜|正常|符合|可全部|保守/;
+
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function fmt(num, dec) {
+  if (!isFinite(num)) return '—';
+  const d = (dec === undefined || dec === null) ? 2 : dec;
+  let s = num.toFixed(Math.max(0, Math.min(8, d)));
+  const neg = s.startsWith('-');
+  if (neg) s = s.slice(1);
+  const parts = s.split('.');
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (neg ? '-' : '') + parts.join('.');
+}
+
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+function match(f) {
+  if (state.cat && f.c !== state.cat) return false;
+  const q = state.q.trim().toLowerCase();
+  if (!q) return true;
+  const hay = [String(f.id), f.n, f.e, f.d].concat(f.p.map(p => p[1] + ' ' + p[2] + ' ' + (p[4] || ''))).join(' ').toLowerCase();
+  return q.split(/\s+/).every(t => hay.indexOf(t) >= 0);
+}
+
+function cardHTML(f) {
+  const fields = f.p.map(p => {
+    const unit = p[2] && p[2] !== '—' ? p[2] : '';
+    return `<label class="field">
+      <span class="fname">${esc(p[1])}${unit ? `<i>${esc(unit)}</i>` : ''}</span>
+      <input type="text" inputmode="decimal" data-k="${esc(p[0])}" value="${esc(p[3])}" autocomplete="off" spellcheck="false">
+      <span class="fhelp">${esc(p[4] || '')}</span>
+    </label>`;
+  }).join('');
+  const out = f.o[0] === '校核结果'
+    ? `<div class="out"><span class="olabel">判定</span><span class="outval judge">—</span><span class="ounit"></span></div>`
+    : `<div class="out"><span class="olabel">${esc(f.o[0])}</span><span class="outval">—</span><span class="ounit">${esc(f.o[1] || '')}</span></div>`;
+  return `<article class="card" data-id="${f.id}">
+    <button class="head" type="button" aria-expanded="false">
+      <span class="idx">${pad(f.id)}</span>
+      <span class="ttl"><b>${esc(f.n)}</b><code>${esc(f.e)}</code></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="body">
+      <p class="desc">${esc(f.d)}</p>
+      <div class="fields">${fields}</div>
+      ${out}
+      <div class="acts"><button class="reset" type="button">恢复示例值</button><span class="hint">输入即时计算，无需提交</span></div>
+    </div>
+  </article>`;
+}
+
+function render() {
+  const list = FORMULAS.filter(match);
+  const host = $('#list');
+  if (!list.length) {
+    host.innerHTML = `<div class="empty">没有匹配「${esc(state.q)}」的公式，试试「污泥龄」「SVI」「需氧量」等关键词。</div>`;
+  } else {
+    const groups = {};
+    list.forEach(f => { (groups[f.c] = groups[f.c] || []).push(f); });
+    let html = '';
+    CATS.forEach(c => {
+      const items = groups[c.id];
+      if (!items) return;
+      html += `<section class="group"><h2 class="ghead"><span class="gname">${esc(c.n)}</span><span class="gmeta">${esc(c.r)} · ${items.length} 个</span></h2>${items.map(cardHTML).join('')}</section>`;
+    });
+    host.innerHTML = html;
+    host.querySelectorAll('.card').forEach(c => calc(c));
+  }
+  $('#count').textContent = list.length;
+  document.querySelectorAll('.catbtn').forEach(b => {
+    b.classList.toggle('on', Number(b.dataset.cat) === state.cat);
+  });
+}
+
+function valueOf(card, f) {
+  const v = {};
+  card.querySelectorAll('input').forEach(i => {
+    const t = i.value.trim().replace(/,/g, '');
+    v[i.dataset.k] = t === '' ? NaN : Number(t);
+    i.classList.toggle('bad', t !== '' && isNaN(Number(t)));
+  });
+  return v;
+}
+
+function calc(card) {
+  const f = FORMULAS.find(x => String(x.id) === card.dataset.id);
+  if (!f) return;
+  const v = valueOf(card, f);
+  const val = card.querySelector('.outval');
+  if (!val) return;
+  if (f.j) {
+    let txt;
+    try { txt = f.j(v); } catch (e) { txt = '—'; }
+    const miss = f.p.some(p => isNaN(v[p[0]]));
+    if (miss) { val.textContent = '—'; val.className = 'outval judge'; return; }
+    val.textContent = txt;
+    val.className = 'outval judge ' + (OKP.test(txt) ? 'ok' : 'warn');
+    return;
+  }
+  let r;
+  try { r = f.f(v); } catch (e) { r = NaN; }
+  val.className = 'outval';
+  val.textContent = fmt(r, f.o[2]);
+  val.classList.toggle('bad-out', !isFinite(r));
+}
+
+function bind() {
+  const host = $('#list');
+  host.addEventListener('click', e => {
+    const head = e.target.closest('.head');
+    if (head) {
+      const card = head.closest('.card');
+      const open = card.classList.toggle('open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) calc(card);
+      return;
+    }
+    const rs = e.target.closest('.reset');
+    if (rs) {
+      const card = rs.closest('.card');
+      const f = FORMULAS.find(x => String(x.id) === card.dataset.id);
+      card.querySelectorAll('input').forEach(i => {
+        const p = f.p.find(x => x[0] === i.dataset.k);
+        if (p) i.value = p[3];
+      });
+      calc(card);
+    }
+  });
+  host.addEventListener('input', e => {
+    if (e.target.tagName === 'INPUT') calc(e.target.closest('.card'));
+  });
+  host.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' && (e.key === 'Enter' || e.key === 'Escape')) e.target.blur();
+  });
+
+  $('#search').addEventListener('input', e => { state.q = e.target.value; render(); });
+  $('#clear').addEventListener('click', () => { state.q = ''; $('#search').value = ''; render(); });
+  document.querySelectorAll('[data-cat]').forEach(b => {
+    b.addEventListener('click', () => {
+      const c = Number(b.dataset.cat);
+      state.cat = state.cat === c ? 0 : c;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+  $('#expandAll').addEventListener('click', () => {
+    const cards = document.querySelectorAll('#list .card');
+    const allOpen = [...cards].every(c => c.classList.contains('open'));
+    cards.forEach(c => {
+      c.classList.toggle('open', !allOpen);
+      c.querySelector('.head').setAttribute('aria-expanded', String(!allOpen));
+      if (!allOpen) calc(c);
+    });
+    $('#expandAll').textContent = allOpen ? '展开全部' : '收起全部';
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== $('#search')) { e.preventDefault(); $('#search').focus(); }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const cats = CATS.map(c => `<button class="catbtn" type="button" data-cat="${c.id}">${esc(c.n)}<i>${esc(c.r)}</i></button>`).join('');
+  $('#cats').innerHTML = `<button class="catbtn on" type="button" data-cat="0">全部公式<i>200</i></button>` + cats;
+  render();
+  bind();
+});
+
+</script>
+</body>
+</html>

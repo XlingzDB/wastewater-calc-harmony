@@ -1,0 +1,10 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "wastewatercalc",
+  "version": "1.0.0",
+  "description": "污水处理计算公式速算器",
+  "main": "",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {}
+}

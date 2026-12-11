@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "污水处理计算公式速算器模块"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "污水处理计算公式速算器"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "污水速算器"
+    }
+  ]
+}

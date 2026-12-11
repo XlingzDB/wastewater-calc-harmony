@@ -1,0 +1,8 @@
+local.properties
+node_modules/
+oh_modules/
+.hvigor/
+entry/build/
+**/build/
+signing/
+*.log
